@@ -6,7 +6,7 @@ Numbers in brackets = how many of the 162 test files do it.
 - **User-story functional scripts** (everything the agent team generates): `Tests/Functional_Scripts/CONSIM_<story>_<Feature_Name>/<ShortName>_CONSIM_<story>_<NN>.robot`, e.g. `Tests/Functional_Scripts/CONSIM_853_IO_Relay_Devices/`. `<Feature_Name>` = short Title_Case name of the story (from the Excel `Test Repository Path` / story title). One folder per story; shared keywords still go to `Resources/Keywords/<Feature>.robot`, locators to `Data/xpath.yaml`. Regression tests made later from these keep using the area folders below.
 - Regression tests: one test per file: `Tests/<Area>/<ShortName>_CONSIM_<id>.robot` (or `<ShortName>_<N>_CONSIM_<id>.robot` for a series, e.g. `DuplicateDeviceProgramming_1_CONSIM_6533`).
   Areas: Application_Menu, Application_Operations, Application_Toolbar, Common_Application_Behavior, Compile, Duplicate_Device_Programming, GUI_Extenders, Hardware, Legacy_Crestron_Modules, New_Project, Panes, Programming, Right_Click_Support, SIMPL_Non_Functional_Requirments, SaveAs, Simple_Windows_Import, Tab_Control.
-- Suite name becomes `<ShortName> CONSIM <id>` → run with `--suite "*CONSIM <id>"` (that is what `agents/tools/run_robot.sh` does).
+- Suite name becomes `<ShortName> CONSIM <id>` → run with `--suite "*CONSIM <id>"` (that is what `agents/tools/run_robot.py` does).
 
 ## Layout (real example: `Tests/Hardware/AddDMAndConfigureStandalone_CONSIM_5270.robot`)
 ```robot
@@ -57,13 +57,25 @@ Add DM and Configure Standalone
 - `[Tags]` then `[Teardown]    Close All Browsers` [154] (Helpers wrapper: closes Selenium + stops Construct). Wide-style files usually leave blank lines between them.
 - `Launch CCIDE Application` is the first line of the body and is **not** numbered.
 - `#Step N - <text from the manual test case>` before each step [1786 of ~1940 step comments]; long step text continues on following `# ` lines.
+- **Every new test (user, 22 Dec 2026):** the step comment is the Excel text word for word, and the Excel expected result follows on its own line, so the test can be reviewed without the Excel:
+  `#Step N - <Action>` then `# Expected: <Expected Result>`. Notes about the app go below on `# (...)` lines. No Excel step may be missing.
 - `#Step 1` is usually "Create a new solution ..." → `Custom Create SIMPLE Solution` with `programming_type=Audio_Distribution` [159].
 
 ### Tags
 - **User-story functional scripts:** exactly 2 tags – `functional    CONSIM-<story>` (e.g. `[Tags]    functional    CONSIM-853`). No `regression`/area/`vm`/`run`/`tagN` tags (those are only for regression tests in `Tests/<Area>/`). Run one story: `robot -i CONSIM-853 Tests`; all functional scripts: `-i functional`.
 - 5 tags [129] or 6 [32]: `regression    <area>    vm1|vm2    run1..run4    tag1..tag6`.
 - Area tags: `application_operation`, `panes`, `hardware`, `programming`, `simpl_win_import`, `compile`, `right_click_support`, `gui_extenders`, `common_application_behavior`, `application_menu`, `new_project`, `SIMPL_Non_Func`, ...; optional feature tag (e.g. `add_multiple_devices`) or `known_failure_<date>`.
-- Which `vm`/`run`/`tagN` to use → ask the user.
+- **New regression tests:** only `regression` while writing and healing. The other tags are chosen with the user after the results (`AGENTS.md` → Two kinds of work), so the machines stay balanced.
+
+Regression tests per machine slot (22 Dec 2026, 160 tests; refresh with `python agents/tools/tag_counts.py` after every new test):
+
+| | run1 | run2 | run3 | run4 | Total |
+|---|---|---|---|---|---|
+| vm1 | 13 | 16 | 23 | 22 | 74 |
+| vm2 | 27 | 24 | 17 | 18 | 86 |
+| Total | 40 | 40 | 40 | 40 | |
+
+tag1: 26 · tag2: 26 · tag3: 27 · tag4: 27 · tag5: 27 · tag6: 27 → emptiest slot: `vm1    run1    tag1`
 
 ### Sandbox names
 - `${SOLUTION_NAME}` / `${PROJECT_NAME}` = `AGT_<id>` while developing (runner deletes only `AGT_*`); switch to `CONSIM_<id>` only in the final review copy.

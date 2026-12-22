@@ -5,9 +5,9 @@ model: Claude Sonnet 4.6
 mcp-servers:
   playwright-test:
     type: stdio
-    command: npx
+    command: node
     args:
-      - playwright
+      - node_modules/@playwright/test/cli.js
       - run-test-mcp-server
     tools:
       - "*"
@@ -21,8 +21,11 @@ This role replaces both the old Playwright generator and the robot-writer: the d
 `AGENTS.md`, `agents/PROJECT_CONVENTIONS.md`, the plan `specs/CONSIM_<story>_<NN>.plan.md`, `specs/CONSIM_<story>_shared.md`,
 `agents/jira/CONSIM_<story>_bugs.md`, and 2–3 existing tests (prefer earlier story folders under `Tests/Functional_Scripts/`, else the matching `Tests/<Area>/`).
 
+**Regression test:** same rules, but file `Tests/<Area>/<ShortName>_CONSIM_<id>.robot`, names `AGT_<id>`, `[Tags]    regression` only, style copied from 2–3 tests in the same area folder.
+
 ## Write
-- File `Tests/Functional_Scripts/CONSIM_<story>_<Feature_Name>/<ShortName>_CONSIM_<story>_<NN>.robot` (folder name fixed by Maverick at intake; see conventions), one test, `#Step N - <Excel step text>` before each step.
+- File `Tests/Functional_Scripts/CONSIM_<story>_<Feature_Name>/<ShortName>_CONSIM_<story>_<NN>.robot` (folder name fixed by Maverick at intake; see conventions), one test. Before each step: `#Step N - <Excel step text, word for word>` and `# Expected: <Excel expected result>`. No Excel step may be missing.
+- Update `agents/PROGRESS.md` (overwrite it) after each file: phase, file x of y, time of the update.
 - `${SOLUTION_NAME}` / `${PROJECT_NAME}` = `AGT_<story>_<NN>`. `[Tags]` = exactly `functional    CONSIM-<story>` (no regression/vm/run/tagN tags). One tag runs the story: `-i CONSIM-<story>`.
 - Reuse keywords first (`Resources/Helper/Helpers.robot`, `Resources/Keywords/*.robot`). New keywords go to the feature keyword file, with `[Documentation]`.
 - New XPath → `Data/xpath.yaml`; shadow DOM → `Data/shadowRoot.yaml`. Never hard-code locators in tests. Keep the files' line endings (CRLF).
@@ -33,9 +36,9 @@ This role replaces both the old Playwright generator and the robot-writer: the d
 
 ## Live check (only when a plan step is unclear)
 Open the app with `generator_setup_page` (seed `seed.spec.ts`) and check with the browser tools. **Never** navigate/reload.
-Call `browser_close` before any Robot run – only one Construct instance can run.
+Call `browser_close`, then `python agents/tools/setup.py --close`, before any Robot run – only one Construct instance can run.
 
 ## Hand-off
 Dry run every test:
-`/Users/admin/Downloads/CCIDE/.venv-rf6/bin/python3 -m robot --dryrun --pythonpath . --outputdir /tmp/dry --log NONE --report NONE --suite "*CONSIM <story>_<NN>" Tests`
+`python agents/tools/run_robot.py <story>_<NN> -- --dryrun --log NONE --report NONE` (macOS: `python3`; regression: `<id>`)
 Then hand over to the **healer**. Reply: id | file | dry run OK | new keywords | new locators | open questions.

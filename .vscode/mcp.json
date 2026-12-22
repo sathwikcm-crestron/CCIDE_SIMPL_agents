@@ -2,9 +2,9 @@
   "servers": {
     "playwright-test": {
       "type": "stdio",
-      "command": "npx",
+      "command": "node",
       "args": [
-        "playwright",
+        "node_modules/@playwright/test/cli.js",
         "run-test-mcp-server"
       ]
     }

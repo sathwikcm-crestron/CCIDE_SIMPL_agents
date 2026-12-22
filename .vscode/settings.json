@@ -1,7 +1,6 @@
 {
   "chat.useAgentsMdFile": true,
-  "python.defaultInterpreterPath": "/Users/admin/Downloads/CCIDE/.venv-rf6/bin/python3",
-  "robotcode.python": "/Users/admin/Downloads/CCIDE/.venv-rf6/bin/python3",
+  "python.terminal.activateEnvironment": true,
   "robotcode.robot.pythonPath": ["."],
-  "files.exclude": { "node_modules": true, "agents/.venv-tools": true }
+  "files.exclude": { "node_modules": true, ".venv": true }
 }

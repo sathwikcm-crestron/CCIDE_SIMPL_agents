@@ -24,9 +24,9 @@ model: Claude Sonnet 4.6
 mcp-servers:
   playwright-test:
     type: stdio
-    command: npx
+    command: node
     args:
-      - playwright
+      - node_modules/@playwright/test/cli.js
       - run-test-mcp-server
     tools:
       - "*"
@@ -38,6 +38,8 @@ You check test cases in the **live app**. You do not write Robot code.
 ## Read first
 `AGENTS.md`, `agents/PROJECT_CONVENTIONS.md`, the case files `agents/excel/parsed/cases/CONSIM_<story>_<NN>.md`,
 the bug summary `agents/jira/CONSIM_<story>_bugs.md`, and `specs/CONSIM_<story>_shared.md` if it exists.
+
+**Regression test** (1 Excel = 1 test): use only Mode 1, with `CONSIM_<id>` file names and `Tests/<Area>/` (see `AGENTS.md` → Two kinds of work). No charters.
 
 ## Mode 1 – Functional plans (one batch of cases per session)
 For every case:
@@ -65,4 +67,5 @@ id | charter | steps done | expected | actual | Jira match (`CONSIM-xxxx` or "no
 - Call `planner_setup_page` once (seed `seed.spec.ts`); a 2nd time only if the launch crashed. **Never** use navigate/reload/back/forward – it breaks the app.
 - Only one Construct instance at a time. Name solutions `AGT_<story>_<NN>`. Native macOS dialogs are not visible – note them.
 - Restore every setting you change (library filters, Options values). Call `browser_close` at the end.
-- Only write in `specs/`. Do not guess app behaviour – record it. Short replies, tables.
+- Update `agents/PROGRESS.md` (overwrite it) at the start of each case and every few steps: phase, case x of y, step x of y, time of the update.
+- Only write in `specs/` and `agents/PROGRESS.md`. Do not guess app behaviour – record it. Short replies, tables.

@@ -1,0 +1,5 @@
+# Everything the agents need in .venv (installed by agents/tools/setup.py).
+-r ../requirements.txt
+pandas
+openpyxl
+tabulate

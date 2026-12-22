@@ -1,9 +1,10 @@
 // Self-check: proves the Playwright agent tools can drive Crestron Construct through seed.spec.ts.
 // Usage (Construct must be closed):  node agents/tools/check-agent-tools.js
-const { spawn } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
-const server = spawn('npx', ['playwright', 'run-test-mcp-server'], { cwd: root, stdio: ['pipe', 'pipe', 'inherit'] });
+const cli = path.join(root, 'node_modules', '@playwright', 'test', 'cli.js');
+const server = spawn(process.execPath, [cli, 'run-test-mcp-server'], { cwd: root, stdio: ['pipe', 'pipe', 'inherit'] });
 let buffer = '', nextId = 0; const pending = {};
 server.stdout.on('data', chunk => {
   buffer += chunk;
@@ -17,6 +18,15 @@ const call = (method, params) => new Promise(resolve => {
   const id = ++nextId; pending[id] = resolve;
   server.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method, params }) + '\n');
 });
+// Closing stdin lets the server shut down its worker and Construct; a plain kill on Windows would leave them running.
+const stop = code => {
+  const force = setTimeout(() => {
+    if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(server.pid), '/T', '/F']);
+    else server.kill();
+  }, 20000);
+  server.once('exit', () => { clearTimeout(force); process.exit(code); });
+  server.stdin.end();
+};
 const text = r => (r.result?.content || []).map(c => c.text).join('\n');
 (async () => {
   await call('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'check', version: '1' } });
@@ -26,6 +36,6 @@ const text = r => (r.result?.content || []).map(c => c.text).join('\n');
   console.log(ok ? 'OK: agent tools see the Crestron Construct start page' : 'FAILED:\n' + text(setup).slice(0, 1500));
   console.log(text(setup).split('\n').filter(l => /menuitem|button "/.test(l)).slice(0, 8).join('\n'));
   await call('tools/call', { name: 'browser_close', arguments: { intent: 'finish self-check' } });
-  server.kill(); process.exit(ok ? 0 : 1);
+  stop(ok ? 0 : 1);
 })();
-setTimeout(() => { console.log('TIMEOUT'); server.kill(); process.exit(1); }, 240000);
+setTimeout(() => { console.log('TIMEOUT'); stop(1); }, 240000);

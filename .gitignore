@@ -18,5 +18,9 @@ __pycache__/
 .DS_Store
 
 # Test-generated output
+agents/PROGRESS.md
+agents/robot-results/
+agents/test-results/
+.playwright-mcp/
 playwright-report/
 test-results/
