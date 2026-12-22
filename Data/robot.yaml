@@ -1,0 +1,9 @@
+tasks:
+  SolutionSuite:
+    command:  robot --outputdir results/SolutionSuite  Tests/SolutionSuite/SolutionTest.robot
+  
+  AddFolderSuite:
+    command:  robot --outputdir results/AddFolderSuite  Tests/AddFolderSuite/AddFolderTest.robot
+  
+  CompilationSuite:
+    command:  robot --outputdir results/CompilationSuite  Tests/CompilationSuite/CompilationValidationTest.robot

@@ -1,0 +1,12 @@
+---
+CCIDE:
+  paths:
+    chrome_driver_path:                                           C:\OMNI_SIMPLE\Driver\chromedriver.exe      
+    mac_chrome_driver_path:                                       /Users/admin/Desktop/DesktopAutomationCCIDE/Drivers/chromedriver 2   
+    application_path:                                              \AppData\Local\Programs\Crestron Construct\Crestron Construct.exe
+    mac_application_path:                                         /Applications/Crestron Construct.app/Contents/MacOS/Crestron Construct
+
+  ports:
+    remote_debugger_port: 7070
+    web_driver_port:  62642
+...

@@ -1,0 +1,20 @@
+{
+  "_fileMetadata": {
+    "_schema": "1.0.0.0",
+    "_createdByAppHost": "2.300.3.0",
+    "_created": "2025-04-01T21:09:19.6615485+05:30",
+    "_lastModifiedByAppHost": "2.300.3.0",
+    "_minimumAppHost": "2.0.0",
+    "_modified": "2025-04-01T21:09:19.6615301+05:30"
+  },
+  "_solution": {
+    "_name": "set5",
+    "_projects": [
+      {
+        "_name": "set5",
+        "_filename": "set5/set5.cspp",
+        "_datetime": "2025-04-01T15:39:19.4733109Z"
+      }
+    ]
+  }
+}

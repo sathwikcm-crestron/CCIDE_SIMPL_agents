@@ -1,0 +1,18 @@
+paramiko
+platformdirs
+prompt_toolkit
+pycparser
+PyYAML
+referencing
+robotframework==6.0.1
+robotframework-autoitlibrary; sys_platform == "win32"
+robotframework-imagehorizonlibrary
+robotframework-jsonlibrary
+robotframework-pythonlibcore
+selenium==4.9.1
+robotframework-seleniumlibrary==6.2.0
+robotframework-SikuliLibrary
+robotframework-sshlibrary
+rpds-py
+scp
+robotframework-browser

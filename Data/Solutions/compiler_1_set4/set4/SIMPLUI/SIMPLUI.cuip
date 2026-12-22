@@ -1,0 +1,25 @@
+{FileMetadata}
+Schema = "1.0.0.0"
+CreatedByAppHost = "1.4234.2988.0"
+Created = 2024-09-23 19:21:01.490805+05:30
+LastModifiedByAppHost = "1.4234.2988.0"
+Modified = 2024-09-23 19:21:01.490794+05:30
+CreatedByProjectApp = "1.4234.2988.0"
+LastModifiedByProjectApp = "1.4234.2988.0"
+MinimumProjectApp = "1.2600.1"
+
+{DeviceResolutionSource}
+[]
+
+{ProjectAttributes}
+
+[Attributes]
+ComponentKey = "UiEditor"
+Name = "SIMPLUI"
+ThemeId = "light-theme.css"
+ThemePageColor = "#ffffff"
+SdkId = "CH5:2.11.1.110"
+DeviceResolutionIds = "G-L-4KMONIT-2560-1440"
+ipId = "03"
+ProjectSchemaVersion = "4"
+

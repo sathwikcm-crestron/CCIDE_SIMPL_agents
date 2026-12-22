@@ -1,0 +1,1630 @@
+CCIDE_Locators:
+  # =====================================================================================================================================
+  #  Solution Create new Solution
+  # =====================================================================================================================================
+  solution_create:
+    create_new_solution:                //*[@id='CreateNewSolution']
+    dynamic_module:                     //div[@data-rideid='{module_name}']
+    simpl_module:                       //div[@data-rideid='SIMPL Module']
+    ui_module:                          //div[@data-rideid='UI Project']
+    zoom_room_control:                  //div[@data-rideid='Zoom Room Control']
+    simpl_program:                      //div[@data-rideid='SIMPL Program']
+    solution_name:                      //*[@id='solution-name']
+    project_name:                       //*[@id='project-name']
+    same_dir_check_box:                 //*[@id='sameDirCheckBox']
+    create:                             //button[contains(@class,'create-button')]
+    create_enable:                      //div[contains(@class,'button-stack')]//button[@aria-disabled='false']//div[@data-rideid='create-button']
+    create_desable:                     //div[contains(@class,'button-stack')]//button[@aria-disabled='true']
+    back:                               //div[@data-rideid='back-button']
+    solution_directory:                 //input[@title='solution-directory']
+    sdk_version:                        //input[@id='simpl-sdk-version-list']
+    control_system:                     //input[@id='control-system-list']
+    control_system_name:                //span[normalize-space()='{contol_name}']
+    program_id_name:                    //span[normalize-space()='{program_id_name}']
+    encoding_type:                      //input[@placeholder='Select an encoding type ...']
+    program_id_tag:                     //input[@id='program-id-list']
+    user_repo:                          //input[@placeholder='Select a user repository ...']
+    programmer:                         //input[@placeholder='Programmer']
+    dealer_name:                        //input[@placeholder='Dealer Name']
+    resultng_project_structure:         //p[@class='project-structure__title']
+    comment:                            //input[@placeholder='Comment']
+    control_system_button:              //input[contains(@id,'control-system-list')]//following-sibling::button
+    program_id_tag_button:              //input[contains(@id,'program-id-list')]//following-sibling::button
+    control_system_list:                //input[@id='control-system-list']
+    program_id_list:                    //input[@id='program-id-list']
+    solution_name_is_required:          //div[contains(@class,'validation-message') and text()='Solution Name is required']
+    project_name_is_required:           //div[contains(@class,'validation-message') and text()='Project Name is required']
+    project_location_is_required:       //div[contains(@class,'validation-message') and text()='Project Location is required']
+    license_agreement_scroll:           //pre[@id='eula-accept-text']
+    open_existing_solution:             //button[@id='OpenExistingSolution']
+    page_name:                          //*[@id='page-name']
+    ui_page:                            //div[@data-rideid='{project_name}.page_{page_name}']
+    widget_name:                        //*[@id='widget-name']
+    create_page:                        //*[@id='add-button']
+    external_storage_changed_title:     //*[normalize-space(.)='The following item has changed in storage']
+    external_storage_changed_ignore:    //button[normalize-space()='IGNORE']
+    re_open_solution:                   //div[contains(@id,'{name}')]
+    end_user_license:                   //div[text()='End User License Agreement']
+    accept_disabled:                    //button[contains(@class, 'accept-disabled')]
+    accept_button:                      //button[contains(@id, 'accept-button')]
+    zrc_project:                        //div[contains(@data-rideid, 'Zoom Room Control')]
+
+
+#=====================================================================================================================================================
+# Solutions quik links top level
+#=======================================================================================================================================================
+  save_changes:
+    save_changes_title_text:  //span[contains(@class,'save-changes-window-title-text') and text()='Close Solution']
+    save_solution:  //button[@id='save-solution']
+    dont_save_solution: //button[@id='dont-save-solution']
+    cancel_solution: //button[@id='cancel-solution']
+
+  top_level:
+    solution_quick_link_title:  //div[contains(@class,'title') and text()='Solutions Quick Links']
+    open_recent_solution: //strong[text()='Open Recent Solution']
+    open_recent_solution_name:  //div[@id='mru-file-{solution_name}']
+
+  # =====================================================================================================================================
+  # Solution ALready Exists pop up:
+  # =====================================================================================================================================
+  solution_already_exists_pop_up:
+    solution_already_exists: //div[text()='Solution already exists']
+    solution_already_exists_ok: //button[text()='OK']
+    solution_already_exists_cancel: //button[text()='Cancel']
+
+ #==============================================================================================================================================
+ # Crestron Construct MenuBar
+ #===============================================================================================================================================
+
+  menu:
+    open_menu_popup: //ul[contains(@class,'k-menu-group')]
+    file: 
+      file_link:  //a[@id='File']
+      file_hover:
+        new_solution: //a[@id='New Solution...']
+        open: //a[@id='Open...']
+        save: //a[@id='Save']
+        save_all: //a[@id='Save All']
+        add: 
+          add_link: //a[@id='Add']
+          new_project: //a[@id='New Project...']
+          existing_project: //a[@id='Existing Project...']
+        open_recent:  //a[@id='Open Recent']
+        import_project: //a[@id='Import Project']
+        import_project_disabled: //a[@id='Import Project']//ancestor::li[contains(@class, 'k-disabled')]
+        export_project: //a[@id='Export Project']
+        export_project_disabled: //a[@id='Export Project']//ancestor::li[contains(@class, 'k-disabled')]
+        save_disabled: //a[@id='Save']//ancestor::li[contains(@class, 'k-disabled')]
+        close_solution: //a[@id='Close Solution']
+        exit: //a[@id='Exit']
+    Edit:
+      edit_link:  "//a[@id='Edit']"
+      undo:  "//a[@id='Undo']"
+      undo_disabled: "//a[@id='Undo']//ancestor::li[contains(@class, 'k-disabled')]"
+      redo:  "//a[@id='Redo']"
+      redo_disabled: "//a[@id='Redo']//ancestor::li[contains(@class, 'k-disabled')]"
+      cut_menu: "//a[@id='Cut']"
+      cut_disabled: "//a[@id='Cut']//ancestor::li[contains(@class, 'k-disabled')]"
+      copy_menu:  "//a[@id='Copy']"
+      paste_menu: "//a[@id='Paste']"
+      copy_disabled:  "//a[@id='Copy']//ancestor::li[contains(@class, 'k-disabled')]"
+      paste_disabled: "//a[@id='Paste']//ancestor::li[contains(@class, 'k-disabled')]"
+      find_next_symbol_in_program: "//a[@id='Find Next Symbol in Program']"
+      find_next_symbol_disabled: "//a[@id='Find Next Symbol in Program']//ancestor::li[contains(@class, 'k-disabled')]"
+      paste_special:  "//a[@id='Paste Special']"
+      paste_special_disabled: "//a[@id='Paste Special']//ancestor::li[contains(@class, 'k-disabled')]"
+      auto_incr_last: "//a[@id='Auto Increment Last']"
+      auto_incr_last_disabled: "//a[@id='Auto Increment Last']//ancestor::li[contains(@class, 'k-disabled')]"
+      auto_incr_first: "//a[@id='Auto Increment First']"
+      auto_incr_first_disabled: "//a[@id='Auto Increment First']//ancestor::li[contains(@class, 'k-disabled')]"
+      auto_decr_last: "//a[@id='Auto Decrement Last']"
+      auto_decr_last_disabled: "//a[@id='Auto Decrement Last']//ancestor::li[contains(@class, 'k-disabled')]"
+      auto_decr_first: "//a[@id='Auto Decrement First']"
+      auto_decr_first_disabled: "//a[@id='Auto Decrement First']//ancestor::li[contains(@class, 'k-disabled')]"
+      add_suffix: "//a[@id='Add Suffix with Prompt']"
+      add_suffix_disabled: "//a[@id='Add Suffix with Prompt']//ancestor::li[contains(@class, 'k-disabled')]"
+      add_prefix: "//a[@id='Add Prefix with Prompt']"
+      add_prefix_disabled: "//a[@id='Add Prefix with Prompt']//ancestor::li[contains(@class, 'k-disabled')]"
+      input_to_output: "//a[@id='Connect Input to Output']"
+      input_to_output_disabled: "//a[@id='Connect Input to Output']//ancestor::li[contains(@class, 'k-disabled')]"
+      find_symbol_in_program:  "//a[@id='Find Symbol in Program']"
+      find_symbol_in_program_disabled: "//a[@id='Find Symbol in Program']//ancestor::li[contains(@class, 'k-disabled')]"
+      resolution_settings:  "//a[@id='Resolution Settings']"
+      cut_menu_disabled:  "//a[@id='Cut']//ancestor::li[contains(@class,'k-disabled')]"
+      paste_menu_disabled: "//a[@id='Paste']//ancestor::li[contains(@class,'k-disabled')]"
+      
+    view:
+      view_link:  //a[@id='View']
+      solution_explorer: "//a[@id='Solution Explorer']"
+      build_output: "//a[@id='Build Output']"
+      properties: "//a[@id='Properties']"
+      layer_manager: "//a[@id='Layer Manager']"
+      block_manager: "//a[@id='Block Manager']"
+      restore_default_layout: "//a[@id='Restore Default Layout']"
+      show_logs: "//a[@id='Show Logs']"
+      devices: //a[@id="Devices"]
+      # programming:  "//div[normalize-space()='Programming']"
+      programming: //a[@id="Programming"]
+      signal_routing: "//a[@id='Signal Routing']"
+      menu_vertical:  "//a[@id='Tile Vertical']"
+      menu_horizontal:  "//a[@id='Tile Horizontal']"
+      tile_horizontal: 
+        auto_tile_vertical:  "//a[@id='Auto Tile Vertical']"
+        auto_tile_vertical_check: "//a[@id='Auto Tile Vertical']/div/span[contains(@class,'fa-check')]"
+        active_sign: "//span[contains(@class,'fa-check')]"
+        auto_tile_horizontal:  "//a[@id='Auto Tile Horizontal']"
+        auto_tile_horizontal_check: "//a[@id='Auto Tile Horizontal']/div/span[contains(@class,'fa-check')]"
+
+    build:
+      build_link:  "//a[@id='Build']"
+      build_disabled:  "//a[@id='Build']//ancestor::li[contains(@class, 'k-disabled')]"
+      build_the_solution: "//a[@id='Build the Solution']"
+      rebuild_the_solution: "//a[@id='Rebuild the Solution']"
+      clean_the_solution: "//a[@id='Clean the Solution']"
+      clean_the_solution_all: "//a[@id='Clean the Solution - All']"
+      build_current_project: "//a[@id='Build Current Project']"
+      rebuild_the_current_project: "//a[@id='Rebuild the current project']"
+      clean_current_project: "//a[@id='Clean Current Project']"
+      clean_current_project_all: "//a[@id='Clean Current Project - All']"
+      cancel_build: "//a[@id='Cancel Build']"
+      cancel_build_disable: "//a[@id='Cancel Build']//ancestor::li[contains(@class, 'k-disabled')]"
+    
+    Tools:
+      tools_link: "//a[@id='Tools']"
+      options:  "//a[@id='Options']"
+      join_manager: "//a[@id='Join Manager']"
+      open_theme_editor: "//a[@id='Open Theme Editor']"
+      save: "//div[text()='Save']"
+
+
+    help:
+      help_link:          "//a[@id='Help']"
+      view_help:          "//a[@id='View Help']"
+      check_for_updates:  "//a[@id='Check for Updates']"
+      about:              "//a[@id='About...']"
+
+  Editors:
+    symbol_detail_view_container: "//div[contains(@class,'container text-center')]"
+    unpinned_header: "//span[contains(@slot,'unpinnedHdr')]"
+    symbol_detail_view: "//igc-dockmanager[@id='editorDockManager']//div[contains(@class,'title-panel')]//b[contains(text(), '{logic_name}')]"
+    project_title_node: "//div[@title='{project_name}']"
+    pin_and_unpin:
+        unpin: //span[contains(@slot,'pinnedHdr') and contains(text(),'{logic_name}')]//span
+
+  # =====================================================================================================================================
+  #  Crestron construct ToolBar
+  # =====================================================================================================================================
+  tool_bar:
+    tool_bar_header: //header[contains(@class,'toolbar')]
+    tool_bar_save_group_1: //header[contains(@class,'toolbar')]//div[@role='group'][1]
+    tool_bar_copy_group_2: //header[contains(@class,'toolbar')]//div[@role='group'][2]
+    tool_bar_undo_redo_group_3: //header[contains(@class,'toolbar')]//div[@role='group'][3]
+    tool_bar_build_group_4: //header[contains(@class,'toolbar')]//div[@role='group'][4]
+    tool_bar_close_all_symbol_group_5: //header[contains(@class,'toolbar')]//div[@role='group'][5]
+    tool_bar_sub_header: //header[contains(@class,'toolbar')]//div[contains(@role,'toolbar')]
+    tool_bar_save_button: //header[contains(@class,'toolbar')]//button[@title='Save']
+    tool_bar_save_all_button: //header[contains(@class,'toolbar')]//button[@title='Save All']
+    tool_bar_open_button: //header[contains(@class,'toolbar')]//button[@title='Open']
+    tool_bar_copy_button: //header[contains(@class,'toolbar')]//button[@title='Copy']
+    tool_bar_paste_button: //header[contains(@class,'toolbar')]//button[@title='Paste']
+    tool_bar_paste_special_button: //header[contains(@class,'toolbar')]//button[@title='Paste Special']
+    tool_bar_paste_special_button_disabled: //header[contains(@class,'toolbar')]//button[@title='Paste Special' and @aria-disabled='true']
+    tool_bar_undo_button: //header[contains(@class,'toolbar')]//button[@title='Undo']
+    tool_bar_redo_button: //header[contains(@class,'toolbar')]//button[@title='Redo']
+    tool_bar_build_button: //header[contains(@class,'toolbar')]//button[@title='Build']
+    tool_bar_close_all_symbol_button: //header[contains(@class,'toolbar')]//button[@title='Close All Symbol Details']
+    reset_button: //header[contains(@class,'toolbar')]//button[@id='reset-button']
+    tool_bar_tile_symbol_vertical: //header[contains(@class,'toolbar')]//button[@title='Tile Symbols Vertical']
+    tool_bar_tile_symbol_horizontal:  //header[contains(@class,'toolbar')]//button[@title='Tile Symbols Horizontal']
+    tool_bar_tile_vertical_icon_text: //header[contains(@class,'toolbar')]//span[text()='Tile Vertical']
+    tool_bar_tile_horizontal_icon_text: //header[contains(@class,'toolbar')]//span[text()='Tile Horizontal']
+    tool_bar_cut_button: //header[contains(@class,'toolbar')]//button[@title='Cut']
+    tool_bar_cut_button_disabled: //header[contains(@class,'toolbar')]//button[@title='Cut'][@disabled or contains(@class,'k-disabled')]
+    tool_bar_paste_button_disabled: //header[contains(@class,'toolbar')]//button[@title='Paste'][@disabled or @aria-disabled='true' or contains(@class,'k-disabled')]
+  # =====================================================================================================================================
+  #  Solution Explorer
+  # =====================================================================================================================================
+
+  solution_explorer:
+    solution_explorer_pane: //div[@id='solution-explorer-pane']
+    solution_explorer_title: //div[@class='solution-explorer__title']
+    solution_explorer_title_left: //div[@class='solution-explorer__title-left']
+    solution_explorer_title_text: //div[@class='solution-explorer__title-text']
+    solution_explorer_project_area: //div[@class='solution-explorer--projectarea']
+    solution_exlorer_project_area_name: //div[@class='solution-explorer--projectarea__name']
+    solution_exlorer_project_area_type: //div[@class='solution-explorer--projectarea__type']
+    solution_hamburger_button: //button[contains(@id,'solution-hamburger-button')]
+
+    hamburger:
+      add_new_project: //div[contains(@id,'se-add-new-project')]
+      add_existing_project: //div[contains(@id,'se-add-existing-project')]
+
+    right_click:
+      export_project: //span[text()= 'Export Project']//ancestor::li[contains(@class, 'k-disabled')]
+      save_as:  //span[text()= 'Save As...']//ancestor::li[contains(@class, 'k-disabled')] 
+      save_as_enabled:  //span[text()= 'Save As...'] 
+    
+    details:
+      details_item_loaded: //details[@id='Details:{project_name}']
+      summary_project_host: //div[@class='summary-details']
+      summary_details_project_name: //div[contains(@class,('summary'))]//div[@title='{project_name}']
+      summary_details_project_type: //div[contains(@class,('summary'))]//div[@title='{project_type}']
+      project_hardware_by_name: "//div[@data-rideid='Details {project_name} SIMPL Program']//div[@id='Hardware: {control_system}']"
+      
+      project_menu_button: //div[contains(@class,('project-menu'))]//button
+      SIMPL_Program_title: //div[@title='SIMPL Program']
+      # Project row expander icon in the Solution Explorer summary row (collapsed=k-i-caret-alt-right, expanded=k-i-caret-alt-down).
+      project_row_expander: //span[starts-with(@data-rideid,'Expander') and contains(@class,'k-i-caret-alt-right')]
+      project_row_expander_expanded: //span[starts-with(@data-rideid,'Expander') and contains(@class,'k-i-caret-alt-down')]
+      project_row_expander_collapsed_by_name: "//span[@data-rideid='Expander {project_name} SIMPL Program' and contains(@class,'k-i-caret-alt-right')]"
+      project_row_expander_expanded_by_name: "//span[@data-rideid='Expander {project_name} SIMPL Program' and contains(@class,'k-i-caret-alt-down')]"
+      UI_Project_title: ((//div[@title='UI Project']) | (//div[contains(@class,'project-workspace-item')]//div[@data-rideid='UI Project']))[1]
+      UI_Project: //div[@title='{project}']
+      ui_project_row_expander_collapsed_by_name: "//span[@data-rideid='Expander {project_name} UI Project' and contains(@class,'k-i-caret-alt-right')]"
+      ui_project_row_expander_expanded_by_name: "//span[@data-rideid='Expander {project_name} UI Project' and contains(@class,'k-i-caret-alt-down')]"
+      project_tab_title: "//span[@title='{project}']"
+      ZRC_Project_title:  //div[@title='Zoom Room Control']
+
+      project_hamburger_menu:
+        hamburger_menu_unorderd_list: //ul[contains(@class,'k-context-menu')]//parent::div[contains(@class,'k-popup')]
+        dynamic_menu:   //div[@id='{name}']
+        remove_project: //div[@id='se-remove-project']
+        build_project:  //div[@id='se-build-project']
+        rebuild_project:  //div[@id='se-rebuild-project']
+        clean_project:  //div[@id='se-clean-project']
+        show_on_disk: //div[@id='se-show-on-disk']
+        add_page: //div[@id='se-add-page']
+        add_widget: //div[@id='se-add-widget']
+        add_asset:  //div[@id='se-add-asset']
+        resolution_setting: //div[@id='se-show-resolution-dialog']
+        project_properties: //div[@id='se-project-properties-dialog']
+        save_as: //div[@id='se-project-save-as']
+
+      remove_project:
+        alert_dialog: //div[contains(@class,'k-dialog-wrapper')]//div[contains(@class,'k-window') and contains(@role,'dialog')]
+        title: //div[contains(@class,'k-dialog-wrapper')]//div[contains(@class,'k-window') and contains(@role,'dialog')]//div[contains(@class,'title')]//strong[contains(text(),'Remove Project')]
+        remove_button: //div[contains(@class,'stack-vertical')]//span[contains(text(),'REMOVE')]//parent::button
+        close_dialog: //div[contains(@class,'k-dialog-wrapper')]//button[contains(@class,'k-window-titlebar-action')]
+
+    speed_key_div:
+      speed_key_container: //div[@id='speedKeyDiv']
+      speed_key_div_unordered_list: //div[@id='peedKeyDiv']//ul
+      hardware: "//div[@id='Hardware: {control_system-name}']"
+      hardware_expansion: "//div[contains(@id, 'AV3')]//preceding::span[contains(@class, 'toggle')]//parent::div//parent::li[@aria-expanded='true']"
+      speed_key_programming: //div[@data-rideid='Programming']
+      speed_key_hardware: //div[@data-rideid='Hardware']
+      project_wise_prg_folder: //div[contains(@data-rideid,'{name}')]//following::div[@data-rideid='Programming']
+      hardware_toggle_button: "//div[contains(@id, '{control_system-name}')]//preceding::span[contains(@class,('toggle'))]"
+      hardware_toggle_right:  "//div[contains(@id, '{control_system-name}')]//preceding::span[contains(@class,('toggle'))]//span[contains(@class,'right')]"
+      hardware_toggle_down:   "//div[contains(@id, '{control_system-name}')]//preceding::span[contains(@class,('toggle'))]//span[contains(@class,'down')]"
+      # ---[ CONSIM-5679: Hardware toggle using {host_name} placeholder (matches Toggle Hardware Expand keyword) ]---
+      hardware_node:          "//div[@id='Hardware: {host_name}']"
+      hardware_toggle_right_v2: "//div[@id='Hardware: {host_name}']//preceding::span[contains(@class,('toggle'))]//span[contains(@class,'right')]"
+      hardware_toggle_down_v2:  "//div[@id='Hardware: {host_name}']//preceding::span[contains(@class,('toggle'))]//span[contains(@class,'down')]"
+      # Control-system-independent hardware tree toggle — works for any control system (no {host_name} needed)
+      hardware_toggle_collapsed:  //div[starts-with(@id,'Hardware:')]//preceding::span[contains(@class,'k-treeview-toggle')]//span[contains(@class,'k-i-chevron-right')]
+      hardware_toggle_expanded:   //div[starts-with(@id,'Hardware:')]//preceding::span[contains(@class,'k-treeview-toggle')]//span[contains(@class,'k-i-chevron-down')]
+      # ---[ END CONSIM-5679 ]---
+      programming_toggle_button: ((//div[@id='speedKeyDiv']//div[@id='Programming'] | //div[@id='speedKeyDiv']//div[@data-rideid='Programming'] | //div[@id='speedKeyDiv']//div[normalize-space()='Programming'] | //div[contains(@class,'project-workspace-item')]//div[@data-rideid='Programming'] | //div[@title='SIMPL Program']/ancestor::li[1]//div[normalize-space()='Programming'] | //div[contains(@class,'treeview')]//div[@id='Programming'] | //div[contains(@class,'treeview')]//div[@data-rideid='Programming'] | //div[contains(@class,'treeview')]//div[normalize-space()='Programming'])[1]//ancestor::li[1]//span[contains(@class,'k-treeview-toggle')][1])[1]
+      programming_toggle_right: ((//div[@id='speedKeyDiv']//div[@id='Programming'] | //div[@id='speedKeyDiv']//div[@data-rideid='Programming'] | //div[@id='speedKeyDiv']//div[normalize-space()='Programming'] | //div[contains(@class,'project-workspace-item')]//div[@data-rideid='Programming'] | //div[@title='SIMPL Program']/ancestor::li[1]//div[normalize-space()='Programming'] | //div[contains(@class,'treeview')]//div[@id='Programming'] | //div[contains(@class,'treeview')]//div[@data-rideid='Programming'] | //div[contains(@class,'treeview')]//div[normalize-space()='Programming'])[1]//ancestor::li[1]//span[contains(@class,'-chevron-right')])[1]
+      programming_toggle_down:  ((//div[@id='speedKeyDiv']//div[@id='Programming'] | //div[@id='speedKeyDiv']//div[@data-rideid='Programming'] | //div[@id='speedKeyDiv']//div[normalize-space()='Programming'] | //div[contains(@class,'project-workspace-item')]//div[@data-rideid='Programming'] | //div[@title='SIMPL Program']/ancestor::li[1]//div[normalize-space()='Programming'] | //div[contains(@class,'treeview')]//div[@id='Programming'] | //div[contains(@class,'treeview')]//div[@data-rideid='Programming'] | //div[contains(@class,'treeview')]//div[normalize-space()='Programming'])[1]//ancestor::li[1]//span[contains(@class,'-chevron-down')])[1]
+      folder_toggle_right: //div[@id='speedKeyDiv']//div[@id='{folder_name}']//ancestor::li//child::span[contains(@class,'-chevron-right')]
+      symbol_incomplete:  "//div[contains(@id,'{logic_name}')]//div//span[contains(@title,'Incomplete')]"
+      symbol_is_commented_out:  "//div[contains(@id,'{logic_name}')]//div//span[contains(@title,'Symbol is commented out.')]"
+      comment_text: "//div[contains(@id,': {logic_name}')]//div//span[contains(@title,'Symbol is commented out.')]//strong[contains(text(),'//')]"
+      special_input: //div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div//span[contains(text(), '//')]
+      special_input_only: //span[contains(., '//')]
+      programming_expand_toggle: //*[@id='simpl-plugin-project-tree']/ul/li[2]/div[1]/span[1]/span
+
+
+      context_menu: 
+        search_and_replace: //*[contains(@id,'Search And Replace')]
+        make_complete:  //*[contains(@id,'Make Complete')]
+        comment_out_device: //*[contains(@id,'Comment Out')]
+        set_watch_on_all_signals: //*[contains(@id,'Set Watch on all signals')]
+        set_watch:  //*[contains(@id,'Set Watch')]
+        clear_watch_on_all_signals: //*[contains(@id,'Clear Watch on all signals')]
+        clear_watch_on_a_signal: //*[contains(@id,'Clear Watch')]
+        insert_special: //*[contains(@id,'Insert Special')]
+        remove_special: //*[contains(@id,'Remove Special')]
+        insert_remove_special: //*[contains(@id,'Insert/Remove Special')]
+        disable_no_driving: //*[contains(@id,'Disable')]
+        disable_no_driving_disabled: //*[contains(@id,'Disable')]//ancestor::li[contains(@class, 'k-disabled')]
+        enable_no_driving: //*[contains(@id,'Enable')]
+        show_detail:  //*[contains(@id,'Show Detail')]
+        show_detail_disabled:  //*[contains(@id,'Show Detail')]//ancestor::li[contains(@class, 'k-disabled')]
+        edit_comment: //*[@id='Edit Comment']
+        expand_all: //*[@id='Expand all Input/Output Groups']
+        collapse_all: //*[@id='Collapse all Input/Output Groups']
+        close_detail:  //*[contains(@id,'Close Detail')]
+        addDevice:  //*[contains(@id,'Add Device')]
+        addDevice_disabled:  //*[contains(@id,'Add Device')]//ancestor::li[contains(@class, 'k-disabled')]
+        device_extender:  //*[contains(@id,'Device Extender')]
+        
+      
+        
+    hardware:
+      slot1_cresnet_devices:  "//div[@id='Slot-01: Cresnet Devices']"
+      slot4_cresnet_devices:  "//div[@id='Slot-04: Cresnet Devices']"
+      slot5_ethernet_devices: "//div[@id='Slot-05: Ethernet Devices']"
+
+      # ---[ CONSIM-5679: Empty 4 Series slot for PRO4 ]---
+      slot1_empty_4series_expansion:  "//div[contains(@id,'Empty 4 Series Internal Expansion Slot')]"
+      drop_cresnet_device_here:       "//div[contains(translate(@id,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'drop cresnet device here')]"
+      # ---[ END CONSIM-5679 ]---
+      slot2_ethernet_devices:  "//div[@id='Slot-02: Ethernet Devices']"
+      slot2_ethernet_device_togl_right:  "//div[@id='Slot-02: Ethernet Devices']//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]"
+      drop_ethernet_device_here:       "//div[contains(translate(@id,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'drop ethernet device here')]"
+      ethernet_slot_drop_target:       "//div[@data-ridetype='Simpl.Base.ProjectItem' and @data-rideid='Ethernet Devices']"
+      
+      # ---[ Original exact-match locators (assumed "COM Ports" plural) - kept for reference ]---
+      # slot3_com_port_devices:  "//div[@id='Slot-03: COM Ports']"
+      # slot3_com_port_toggle_right: "//div[@id='Slot-03: COM Ports']//parent::span[contains(@class,'k-treeview-leaf')]//preceding-sibling::span/span[contains(@class,'right')]"
+      # slot3_com01: "//div[@id='Slot-03: COM Ports']//following::div[contains(@id,'COM 01')]"
+      # slot3_com02: "//div[@id='Slot-03: COM Ports']//following::div[contains(@id,'COM 02')]"
+      # slot3_com03: "//div[@id='Slot-03: COM Ports']//following::div[contains(@id,'COM 03')]"
+      # ---[ Updated to tolerate both "COM Port" and "COM Ports" via contains() ]---
+      slot3_com_port_devices:  "//div[contains(@id,'Slot-03: COM Port')]"
+      slot3_com_port_toggle_right: "//div[contains(@id,'Slot-03: COM Port')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]"
+      slot3_com01: "//div[contains(@id,'Slot-03: COM Port')]//following::div[contains(@id,'COM 01')]"
+      slot3_com02: "//div[contains(@id,'Slot-03: COM Port')]//following::div[contains(@id,'COM 02')]"
+      slot3_com03: "//div[contains(@id,'Slot-03: COM Port')]//following::div[contains(@id,'COM 03')]"
+      slot4_io_ports:  "//div[@id='Slot-04: I/O Ports']"
+      slot6_ir_outputs:  "//div[@id='Slot-06: IR Outputs']"
+      slot8_RF_devices:  "//div[@id='Slot-08: RF Gateway']"
+      slot8_RF_device_toggle:  "//div[@id='Slot-08: RF Gateway']//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]"
+      slot12_bacnet_devices:  "//div[@id='Slot-12: {Empty BACnet Slot}']"
+      blocked_slots:  //div[contains(@id,'BLOCKED')]
+      cnrfgwa_418_device: "//div[contains(@id,'Slot-01: Cresnet Devices')]/following::div[contains(@id,'CNRFGWA-418')]"
+      1_way_touchpanel: "//div[contains(@id,'Slot-01: Cresnet Devices')]/following::div[contains(@id,'CNRFGWA-418')]/following::div[contains(@id,'1 Way Touchpanel/UK')]"
+      tsr_302_in_cen_gwexer_device_slot:  "//div[contains(@id,'Slot-02: Ethernet Devices')]/following::div[contains(@id,'CEN-GWEXER')]/following::div[contains(@id,'TSR-302 (EX)')]"
+      tsr_302_in_rf_gateway_slot: "//div[@id='Slot-08: RF Gateway']/following::div[contains(@id,'TSR-302 (EX)')]"
+      st_1700_in_c2n_irgw:  "//div[@id='Slot-01: Cresnet Devices']/following::div[contains(@id,'C2N-IRGW')]/following::div[contains(@id,'ST-1700CIR (IR:ID 00/10 Only)')]"
+      bacnet_1.0_device_slot:  //div[contains(@id, 'BACnet v1.0')]
+      bacnet_host_device_slot:  //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-HOSTED-BACNET-DEVICE')]
+      bacnet_remote_device_slot:  //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-REMOTE-BACNET-DEVICES')]
+      bacnet_remote_device_drop_target: "//div[@id='Slot-02: C2I-REMOTE-BACNET-DEVICES v1.0']//div[contains(@id,'Simpl.Base.ProjectItem')]"
+      bacnet_objects: //label[text()='Objects Available']
+      bacnet_objects_count: //input[@id='configurationObjectAvailableId']
+      hosted_analog_input_object: //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-HOSTED-BACNET-DEVICE')]/following::div[contains(@id,'Hosted Analog Input Object')]
+      hosted_analog_value_object: //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-HOSTED-BACNET-DEVICE')]/following::div[contains(@id,'Hosted Analog Value Object')]
+      hosted_binary_input_object: //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-HOSTED-BACNET-DEVICE')]/following::div[contains(@id,'Hosted Binary Input Object')]
+      hosted_binary_value_object: //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-HOSTED-BACNET-DEVICE')]/following::div[contains(@id,'Hosted Binary Value Object')]
+      hosted_multistate_input_object: //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-HOSTED-BACNET-DEVICE')]/following::div[contains(@id,'Hosted Multistate Input Object')]
+      hosted_multistate_value_object: //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-HOSTED-BACNET-DEVICE')]/following::div[contains(@id,'Hosted Multistate Value Object')]
+      c2i_remote_bacnet_device: //div[contains(@id, 'BACnet v1.0')]/following::div[contains(@id,'C2I-REMOTE-BACNET-DEVICES')]/following::div[contains(@id,'C2I-REMOTE-BACNET-DEVICE v1.0')]
+      slot_no:  (//option[text()='{num}'])[1]
+      get_slot_no:  //label[contains(text(),'Slot')]/following::option[@selected]
+      device_ip_id:                      //select[@id='connectionAddressId']
+      ethernet_slot_2:                   "//div[@id='Slot-02: Ethernet Devices']"
+      device_selection_dialog:           //div[contains(@class,'device-selection-dialog')]
+      device_by_name:                    //div[contains(@title,'{device_name}')] | //span[text()='{device_name}']
+      device_drop_zone:                  //div[contains(@class,'device-drop-zone')] | //div[@id='device-container']
+      device_ip_id_assigned:             //input[contains(@id,'connectionAddressId') and @value]
+      ethernet_slot_by_number:           "//div[@id='Slot-{slot}: Ethernet Devices'] | //div[contains(@id,'Slot-0{slot}')]"
+      # Generic slot toggle locators - {slot} is substituted with the numeric slot argument (e.g. 2 -> Slot-02).
+      slot_toggle_by_number_right:       "//div[contains(@id,'Slot-0{slot}')]//parent::span[contains(@class,'k-treeview-leaf')]//preceding-sibling::span/span[contains(@class,'right')]"
+      slot_toggle_by_number_down:        "//div[contains(@id,'Slot-0{slot}')]//parent::span[contains(@class,'k-treeview-leaf')]//preceding-sibling::span/span[contains(@class,'down')]"
+      device_moved_confirmation:         //div[contains(@class,'device-moved')] | //span[contains(text(),'Success')]
+      get_id_no:  //label[contains(text(),'ID')]/following::option[@selected]
+      clw_sw: //div[contains(@id,'Cresnet Devices')]/following::div[contains(@id,'CLW-SW')]
+      clw_swex_230: //div[contains(@id,'Cresnet Devices')]/following::div[contains(@id,'CEN-RFGW-EX (Cresnet)')]/following::div[contains(@id,'CLW-SWEX-230-E')]
+      dmb_4k_i_c: //div[contains(@id,'Ethernet Devices')]/following::div[contains(@id,'DM-MD64x64')]/following::div[contains(@id,'DM64x64 Input Blades')]/following::div[contains(@id,'DMB-4K-I-C (1-8)')]
+      generic_device_logic_name:         "//div[contains(@id,'{name}')]"
+      generic_device_logic_name_match:         "//div[@data-rideid='{name}']"
+      device_child_project_items_by_id: "//div[@id='{device_id}']/ancestor::li[1]//div[@data-ridetype='Simpl.Base.ProjectItem']"
+      generic_device_logic_id_match:         "//div[@id='{name}']"
+      device_node_by_name:                "//div[(starts-with(@id,'IP-ID-') or starts-with(@id,'ID-')) and substring-after(@id, ': ')='{name}']"
+      device_child_by_name_under_node:    "({parent_xpath}/ancestor::li[1]//div[contains(@id,': {name}') and not(contains(@id,': {name}-'))])[1]"
+      tree_child_contains_under_node:      "({parent_xpath}/ancestor::li[1]//div[contains(@id,'{name}')])[1]"
+      tree_child_by_id_under_node:        "({parent_xpath}/ancestor::li[1]//div[@id='{name}'])[1]"
+      tree_node_by_id:                   "//div[@id='{node_id}']"
+      tree_child_contains_under_parent:  "(//div[@id='{parent_id}']/ancestor::li[1]//div[contains(@id,'{child_text}')])[{index}]"
+      tree_descendants_under_node: "{node_xpath}/ancestor::li[1]//li"
+      generic_device_with_comment_name:  "//div[contains(@id,'{name}')]//span[contains(@title,'{name}')]"
+      device_add: "//span[text()='{name}']"
+      # Unsupported/OOTBF import destination folder and its Hardware/Programming sub-groups (CONSIM-6526).
+      # Verified live: Unsupported is a top-level sibling of Hardware/Programming (id="Unsupported", data-rideid="Unsupported"),
+      # containing exactly two nested containers with ids "S-1 : Hardware" and "S-2 : Programming".
+      unsupported_folder:                //div[@id='Unsupported']
+      unsupported_hardware_container:    "(//div[@id='Unsupported']/ancestor::li[1]//div[contains(@id,'S-1 : Hardware')])[1]"
+      unsupported_programming_container: "(//div[@id='Unsupported']/ancestor::li[1]//div[contains(@id,'S-2 : Programming')])[1]"
+      gui_extenders_slot: //div[@id='GUI Extenders']
+      gui_extenders_togle_right: //div[@id='GUI Extenders']//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]
+      page_slot:  //div[contains(@id,'{page_name}')]
+      page_slot_togle_right:  //div[contains(@id,'{page_name}')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]
+      externder_leaf_node:  //div[contains(@class,'project-workspace-item') and contains(@id,'{name}')]
+      device_tree:          //div[@id='solution-explorer-pane']//div[contains(@id,'Hardware')]
+  
+
+      right_click:
+        copy: //div[text()= 'Copy']//ancestor::li[contains(@class, 'k-disabled')]
+        copy_enabled: //*[@id='Copy']
+        paste: //div[text()= 'Paste']//ancestor::li[contains(@class, 'k-disabled')]
+        edit_commnent: //*[@id='Edit Comment']
+        edit_commnent_disabled: //div[text()= 'Edit Comment']//ancestor::li[contains(@class, 'k-disabled')]
+        show_detail: //div[text()= 'Show Detail']//ancestor::li[contains(@class, 'k-disabled')]
+        show_detail_enabled: //*[@id='Show Detail']
+        comment_out_folder: //*[@id='Comment Out Folder']
+        comment_out_device: //*[@id='Comment Out Device']
+        comment_out_extender: //*[@id='Comment Out Extender']
+        comment_out_symbol: //*[@id='Comment Out Symbol']
+        make_complete: //*[contains(@id,'Make Complete')]//ancestor::li[contains(@class, 'k-disabled')]
+        make_complete_enbled: //*[@id='Make Complete']
+        delete_enabled: //*[@id='Delete']
+        delete: //div[text()= 'Delete']//ancestor::li[contains(@class, 'k-disabled')]
+        insert_device_extender: //*[@id='Insert Device Extender']
+        insert_subsystem: //*[@id='Insert Subsystem']
+        paste_programming: //*[@id='Paste Programming']
+        paste_programming_disabled: //*[@id='Paste Programming']//ancestor::li[contains(@class,'k-disabled')]
+      
+
+      device_extenders:
+        title:  //div[@data-rideid='spec-picker-dlg-title' and contains(., 'Select an Extender')]
+        second_title: //div[@data-rideid='spec-picker-dlg-title' and contains(., '{name}')]
+        ok_button: //button[@id='picker-ok-button']
+        cancel_button: //button[@id='picker-cancel-button']
+
+      add_device_dialog:
+        # ---[ CONSIM-5679: Add Device dialog (same picker component as device_extenders) ]---
+        title:          //div[@data-rideid='spec-picker-dlg-title' and contains(., 'Add Device')]
+        # Each list item: <div id="prompt-dlg-content" specname="AAE">AAE</div>
+        # Use specname attribute for reliable exact-match selection
+        device_item:    "//div[@id='prompt-dlg-content' and @specname='{name}']"
+        device_ites:    "//div[@id='prompt-dlg-content' and (@specname='{name}' or normalize-space(.)='{name}')] | //span[contains(@id,'DeviceSpec: {name}')]"
+        device_item_index:  (//*[@id='prompt-dlg-content'])[${index}]
+        ok_button:      //button[@id='picker-ok-button']
+        cancel_button:  //button[@id='picker-cancel-button']
+        close_button:   //button[@id='picker-close-button']
+        # ---[ END CONSIM-5679 ]---
+           
+    programming:  
+      programming_container: //div[contains(@class,'treeview')]//following-sibling::div[contains(@class,'animation-container')]//div[contains(@id,'ProjectItem')]
+      program_list_dynamic: "//div[contains(@id,'Simpl') and contains(text(),'{logic_name}')]"
+      programming_no_of_logics: //div[contains(@id,'speedKeyDiv')]//ul[1]//li[2]//div[contains(@class,'k-animation')][1]//ul//li
+      programming_no_of_folders:  //*[@id="speedKeyDiv"]/div/ul/li[2]/div[contains(@style,'relative;')]//ul//li[1]
+      insert_subsystem: //*[@id='Insert Subsystem']
+      search_and_replace: //*[@id='Search And Replace']
+      comment_out_symbol: //*[@id='Comment Out Symbol']
+      make_complete:  //*[@id='Make Complete']
+      set_watch_on_all: //*[contains(@id,'Set Watch')]
+      clear_watch_on_all: //*[contains(@id,'Clear Watch')]
+      programming_toggle: //div[contains(@id,'Programming')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]
+      cut_programming: //*[@id='Cut']
+      paste_programming: //*[@id='Paste Programming']
+      paste_programming_disabled: //*[@id='Paste Programming']//ancestor::li[contains(@class, 'k-disabled')]
+      duplicate_device_programming: //ul[contains(@class,'k-context-menu')]//*[normalize-space(.)='Duplicate Device Programming']
+      duplicate_device_programming_disabled: //ul[contains(@class,'k-context-menu')]//*[normalize-space(.)='Duplicate Device Programming']/ancestor::li[contains(@class,'k-disabled')]
+      paste: //*[@id='Paste']
+ 
+
+      sub_folder:
+        sub_folder_icon: //div[contains(@id,'S-')]//span//img[@src='./icons/folder.png']
+        sub_folder_icon_dynamic:  //div[contains(@id,'S-')]//span//img[@src='./icons/folder.png']//parent::span[item]
+        sub_folder_selected: //div[contains(@id,'S-')]//ancestor::span[contains(@class,'k-selected')]
+        number_of_subfolders: //div[contains(@id,'{host_name}')]//div[contains(@id,'Simpl') and contains(text(),'{host_name}')]//parent::div//parent::span[contains(@class,'k-treeview')]//parent::div[contains(@class,'k-treeview')]//parent::li//ul//li
+        dynamic_subfolder:  //div[contains(@id,'{host_name}')]//div[contains(@id,'Simpl') and contains(text(),'{host_name}')]
+        sub_folder_toggle_down:  //div[contains(@id,'{host_name}')]//div[contains(@id,'Simpl') and contains(text(),'{host_name}')]//ancestor::span[contains(@class,'k-treeview')]//preceding-sibling::span[contains(@class,'k-treeview-toggle')]//span[contains(@class,'down')]
+        sub_folder_toggle_right:  //div[contains(@id,'{host_name}')]//div[contains(@id,'Simpl') and contains(text(),'{host_name}')]//ancestor::span[contains(@class,'k-treeview')]//preceding-sibling::span[contains(@class,'k-treeview-toggle')]//span[contains(@class,'right')]
+        generic_sub_folder_name: //div[contains(@id,"New Subsystem")]
+        pasted_symbol_in_folder: //div[contains(@id,'S-{num}') and contains(@id, '{symbol_name}')]
+        folder_name_in_tree: "//div[contains(@id,' : {folder_name}')]"
+        folder_text_node:    "//div[contains(text(),'{folder_text}')]"
+        folder_node_by_name: "//div[contains(@id,': {name}')]"
+        folder_by_name: "//div[contains(@id,' : {folder_name}')]"
+        folder_selected_by_name: "//div[contains(@id,' : {folder_name}')]/ancestor::span[contains(@class,'k-selected')]"
+        folder_has_children_by_name: "//div[contains(@id,' : {folder_name}')]/ancestor::li//span[contains(@class,'k-treeview-toggle')]//span[contains(@class,'down')]"
+        folder_child_by_name: "//div[contains(@id,' : {parent_name}')]/ancestor::li[1]//div[contains(@id,' : {child_name}')]"
+        folder_expanded_by_name: "//div[contains(@id,' : {folder_name}')]/ancestor::li[1][@aria-expanded='true']"
+        # Item directly under the Programming node: its slot id (before ' : ') has no '.' such as S-2.1.
+        root_item_by_name: "//div[contains(@class,'project-workspace-item') and starts-with(@id,'S-') and substring-after(@id,' : ')='{name}' and not(contains(substring-before(@id,' : '),'.'))]"
+        folder_under_host: "//div[contains(text(),' : {host_name}')]/ancestor::li[1]//div[contains(@id,' : {folder_name}')]"
+  
+  #================================================================================================================================================================
+  ##  Properties
+  #=================================================================================================================================================================
+  property_grid_properites:
+    general_property: //span[text() ='General']
+    program_header: //span[text() ='Program Header']
+    signal: //span[text() ='Signal']
+    inputs: //span[text() ='Inputs']
+    parameter:  //span[text() ='Parameter']
+    parameters: //span[text() ='Parameters']
+    connection: //span[text() ='Connection']
+    general_prop:
+      type: //label[text() ='Type']
+      type_prop:  "//input[@id='configurationTypeId']//ancestor::span[contains(@class, 'k-disabled')]"
+      name: //label[text() ='Name']
+      name_prop: "//input[@id='configurationNameId']//ancestor::span[contains(@class, 'k-disabled')]"
+      description: "//label[text() ='Description']"
+      description_prop: "//input[@id='configurationDescriptionId']//ancestor::span[contains(@class, 'k-disabled')]"
+      description_controller_name:  "//input[@id='configurationDescriptionId' and @title='{control_system}']" 
+      serial_number:  "//label[text() ='Serial Number']"
+      serial_prop:  "//input[@id='configurationSerialNumberId' and contains(@title, '')]"
+      verify_serial_prop:  "//input[@id='configurationSerialNumberId' and contains(@title, '{name}')]"
+      address: "//label[text() ='Address']"
+      address_prop: "//input[@id='configurationAddressId']//ancestor::span[contains(@class, 'k-disabled')]"
+      speed_keys: "//label[text() ='Speed Keys']"
+      speedkey_prop: "//input[@id='configurationSpeedKeyId']//ancestor::span[contains(@class, 'k-disabled')]"
+      verify_speed_keys: "//input[@id='configurationSpeedKeyId' and contains(@title, '{name}')]"
+      comment:  "//label[text() ='Comment']"
+      comment_prop:  "//input[@id='configurationCommentId' and contains(@title, '')]"
+      extended_comment:  "//label[text() ='Extended Comment']"
+      extended_comment_prop:  "//input[@id='configurationExtendedCommentId' and contains(@title, '')]"
+      verify_extended_comment_prop:  "//input[@id='configurationExtendedCommentId' and contains(@title, '{name}')]"
+      objects_available: "//label[text() ='Objects Available']"
+      objects_available_prop: "//input[@id='configurationObjectAvailableId']//ancestor::span[contains(@class, 'k-disabled')]"
+      address_prop_check: "//input[@id='configurationAddressId']"
+
+    program_header_prop:
+      encoding_type:  //label[text() ='Encoding Type']
+      encoding_type_option:  //select[@id='programHdrEncodingTypeId']
+      sdk:  //label[text() ='SDK']
+      sdk_prop: "//input[@id='programHdrSdkId']//ancestor::span[contains(@class, 'k-disabled')]" 
+      program_id_tag: //label[text() ='Program ID Tag']
+      program_id_tag_prop: //input[@id='program-id-list']//parent::span
+      program_id_tag_prop_btn: //input[@id='program-id-list']//parent::span/button
+      programmer: //label[text() ='Programmer']
+      programmer_prop: "//input[@id='programHdrProgrammerId' and contains(@title, '')]"
+      verify_programmer_prop: "//input[@id='programHdrProgrammerId' and contains(@title, '{name}')]"
+      dealer: //label[text() ='Dealer']
+      dealer_prop:  "//input[@id='programHdrDealerId' and contains(@title, '')]"
+      verify_dealer_prop:  "//input[@id='programHdrDealerId' and contains(@title, '{name}')]"
+      commnet:  //label[text() ='Comment']
+      comment_prop: "//input[@id='programHdrComment' and contains(@title, '')]"
+      verify_comment_prop: "//input[@id='programHdrComment' and contains(@title, '{name}')]"
+      extended_comment: //label[text() ='Extended Comment']
+      extended_comment_prop: "//input[@id='configurationExtendedCommentId' and contains(@title, '')]"
+      verify_extended_comment_prop: "//input[@id='configurationExtendedCommentId' and contains(@title, '{name}')]"
+      
+    signal_prop:
+      name: "//summary//span[text() ='Signal']//following::label[text() ='Name']"
+      name_prop: "//input[@id='symbolJoinName']//ancestor::span[contains(@class, 'k-disabled')]"
+      type: "//summary//span[text() ='Signal']//following::label[text() ='Type']"
+      type_prop:  "//input[@id='symbolJoinDirection']//ancestor::span[contains(@class, 'k-disabled')]"
+      prompt: //label[text() ='Prompt']
+      prompt_prop:  "//input[@id='symbolJoinPromptId']//ancestor::span[contains(@class, 'k-disabled')]"
+      data_type: //label[text() ='Data Type']
+      data_type_prop:  "//input[@id='symbolJoinSignalTypeId']//ancestor::span[contains(@class, 'k-disabled')]"
+    
+    inputs_prop:
+      range: //label[text() ='Range']
+      range_prop:  //input[@id='symbolListMaxId']//ancestor::span[contains(@class, 'k-disabled')]
+      count: //label[text() ='Count']
+      count_prop_disabled:  //input[@id='symbolListCurrentId']//ancestor::span[contains(@class, 'k-disabled')]
+      count_prop: //input[@id='symbolListCurrentId']
+
+    parameter_prop:
+      name: //summary//span[text() ='Parameter']//following::label[text() ='Name']
+      name_prop: //input[@id='symbolParameterName']//ancestor::span[contains(@class, 'k-disabled')]
+      type: //summary//span[text() ='Parameter']//following::label[text() ='Type']
+      type_prop:  //input[@id='symbolParameterTypeId']//ancestor::span[contains(@class, 'k-disabled')]
+      encoding_type:  //summary//span[text() ='Parameter']//following::label[text() ='Encoding Type']
+      encoding_type_option: //select[@id='symbolParameterEncodingTypeId']
+      default_value:  //summary//span[text() ='Parameter']//following::label[text() ='Default Value']
+      default_value_prop: //input[@id='symbolParameterDefaultValueId']//ancestor::span[contains(@class, 'k-disabled')]
+      short_description:  //summary//span[text() ='Parameter']//following::label[text() ='Short Description']
+      short_desc_prop: //input[@id='symbolParameterShortDescriptionId']
+      verify_short_desc_prop: //input[@id='symbolParameterShortDescriptionId']//parent::div[contains(@title, '{name}')]
+      long_description: //summary//span[text() ='Parameter']//following::label[text() ='Long Description']
+      long_desc_prop: //input[@id='symbolParameterLongDescriptionId']
+      verify_long_desc_prop: //input[@id='symbolParameterLongDescriptionId']//parent::div[contains(@title, '{name}')]
+      notes:  //summary//span[text() ='Parameter']//following::label[text() ='Notes']
+      notes_prop: //input[@id='symbolParameterNotesId']
+      verify_notes_prop: //input[@id='symbolParameterNotesId']//parent::div[contains(@title, '{name}')]
+      
+    parameters_prop:
+      range: //summary//span[text() ='Parameters']//following::label[text() ='Range']
+      range_prop: //input[@id='symbolListMaxId']//ancestor::span[contains(@class, 'k-disabled')]
+      input_count: //summary//span[text() ='Parameters']//following::label[text() ='Input Count']
+      input_count_prop: //input[@id='symbolListInputCount']
+    
+    connection_prop:
+      full_address: //summary//span[text() ='Connection']//following::label[text() ='Full Address']
+      full_address_prop: //input[@id='configurationAddressId']
+      connected_to: //summary//span[text() ='Connection']//following::label[text() ='Connected To']
+      connected_to_prop:  //select[@id='connectionParentId']
+      com: //summary//span[text() ='Connection']//following::label[text() ='COM']
+      com_prop:  //select[@id='connectionAddressId']
+      baud_rate: //summary//span[text() ='Connection']//following::label[text() ='Baud Rate']
+      baud_rate_prop:  //select[@id='connectionBaudId']
+      data_bits: //summary//span[text() ='Connection']//following::label[text() ='Data bits']
+      data_bits_prop:  //select[@id='connectionDataBitsId']
+      stop_bits: //summary//span[text() ='Connection']//following::label[text() ='Stop bits']
+      stop_bits_prop:  //select[@id='connectionStopBitsId']
+      parity: //summary//span[text() ='Connection']//following::label[text() ='Parity']
+      parity_prop:  //select[@id='connectionParityId']
+      pacing: //summary//span[text() ='Connection']//following::label[text() ='Pacing']
+      pacing_prop:  //input[@id='connectionPacingId']
+      hwhandsshaking: //summary//span[text() ='Connection']//following::label[text() ='HWHandshaking']
+      hwhandsshaking_prop:  //select[@id='connectionHardwareHandshakingId']
+      swhandsshaking: //summary//span[text() ='Connection']//following::label[text() ='SWHandshaking']
+      swhandsshaking_prop:  //select[@id='connectionSoftwareHandshakingId']
+      protocol: //summary//span[text() ='Connection']//following::label[text() ='Protocol']
+      protocol_prop:  //select[@id='connectionProtocolId']
+      format: //summary//span[text() ='Connection']//following::label[text() ='Format']
+      format_prop:  //select[@id='connectionFormatId']
+      ID: //summary//span[text() ='Connection']//following::label[text() ='ID']
+      IP_ID: //summary//span[text() ='Connection']//following::label[text() ='IP ID']
+      slot: //summary//span[text() ='Connection']//following::label[text() ='Slot']
+      ip_address: //summary//span[text() ='Connection']//following::label[text() ='IP Address / Hostname']
+      ip_address_prop:  //input[@id='connectionIpAddressId']
+      verify_ip_address_prop: //input[@id='connectionIpAddressId' and contains(@title, '{name}')]
+    
+    uiproject_prop:
+      solution_project: //summary//span[text() ='UiProject']//following::label[text() ='Solution Project']
+      solution_project_prop:  //select[@id='UIProjectSolutionProjectId']
+      external_project: //summary//span[text() ='UiProject']//following::label[text() ='External Project']
+      external_project_prop:  //input[@id='UIProjectExternalProjectId']
+      verify_external_project_prop: //input[@id='UIProjectExternalProjectId' and contains(@title, '{name}')]   
+
+  properties:
+    type:                               //input[contains(@id,'configurationTypeId')]
+    name:                               //input[contains(@id,'configurationNameId')]
+    description:                        //input[contains(@id,'configurationDescriptionId')]
+    address:                            //input[contains(@id,'configurationAddressId')]
+    comment:                            //input[(@id='configurationCommentId')]
+    extended_comment:                   //input[contains(@id,'configurationExtendedCommentId')]
+    speed_keys:                         //input[contains(@id,'configurationSpeedKeyId')]
+    ip_id_dropdown:                     //select[@id='connectionAddressId']
+    ip_id_field:                        //input[@id='connectionAddressId']
+    ip_id:                              //select[@id='connectionAddressIpId']
+    dropdown_option_by_value:           //option[@value='{value}'] | //option[text()='{value}']
+  
+  propertycatageory:  //div[@id='propCategory']//li//ul
+  propertycatageory_extended: (//div[@class='prop-category'])[{num}]//li//ul
+  
+  #============================================================================================================================================================
+  #  Signal
+  #===========================================================================================================================================================
+
+  signals:
+    signal_input_id:  //span[contains(@id,'Signal:1:Input')]
+    signal_selcted: //div[contains(@class,'selected-')]
+    signal_selcted_for_logic: //div[contains(@title, '{name}')]//following::div[contains(@class,'selected-')][1]
+    signal_selected_span: //div[contains(@class,'selected-')]//span
+    signal_activate:  //div[contains(@class,'active-cell')]
+    signal_activate_for_device: "//div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@class,'active-cell')]"
+    signal_active_cell_by_device_side: "//div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@id,'{signal_side}') and contains(@class,'active-cell')]"
+    signal_selcted_no:  "//div[contains(@class,'selected-digital-cell') and contains(@id,'I1L{no}')]"
+    signal_selcted_no_with_title: //div[contains(@class,'selected-digital-cell') and contains(@title,'fb{no}')]
+    number_of_signal_selected:  //div[contains(@class,'selected-digital-cell')]//parent::div[contains(@class,'row')]
+    number_of_signals_present: //div[contains(@class,'vrow')]
+    signal_rows_under_logic: "//div[contains(@title,'{logic_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@class,'vrow')]"
+    number_of_signals: //div[contains(@class,'vrow')]//div[contains(@id,'join')]//span
+    all_signal_cells: "//*[contains(@class,'-cell')]"
+    number_of_watchisset_signals: //div[contains(@class,'vrow')]//div[contains(@id,'join')]//span[contains(@class,'watchisset')]
+    number_of_watchisset_dynamic_input_signals: //div[contains(@class,'vrow')][{j}]//div[contains(@data-rideid,'signal_f')]//span[contains(@class,'watchisset')]
+    number_of_watchisset_dynamic_output_signals:  //div[contains(@class,'vrow')][{j}]//div[contains(@data-rideid,'signal_p')]//span[contains(@class,'watchisset')]
+    signal_type_button: //span[(text()='{type}')]//parent::button
+    signal_analog_button:  //span[(text()='Analog')]//parent::button
+    signal_digital_button: //span[(text()='Digital')]//parent::button
+    signal_serial_button:  //span[(text()='Serial')]//parent::button
+    signal_serial_button_selected:  //span[(text()='Serial')]//parent::button[contains(@class,'k-selected')]
+    signal_analog_button_selected:  //span[(text()='Analog')]//parent::button[contains(@class,'k-selected')]
+    pin_signal: //span[contains(@slot,'unpinned')][contains(.,'{name}')]//following-sibling::span//span[contains(@class,'fa-thumb-tack')]
+    signal_input_i1:  //div[contains(@title,'Interlock')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@data-rideid,'signal_i1')]
+    signal_output_i1:  (//div[contains(@title,'Interlock')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@data-rideid,'signal_o1')])[1]
+    watch_set_signal: //div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@id,'{signal_side}')]//span[contains(@class,'watchisset')]
+
+    signal_input_device: //div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//span[contains(@id,'{signal_side}')]
+    signal_input_device_1: //div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@id,'{signal_side}')]
+    signal_input_device_exact: //div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[substring(@id, string-length(@id) - string-length('_{signal_side}') + 1) = '_{signal_side}']
+    signal_input_device_no_extender: //div[contains(@title,'{device_name}') and not(contains(@title,'Buttons'))]//ancestor::div[contains(@id,'DefaultSymbol')]//span[contains(@id,'{signal_side}')]
+    signal_input_device_1_no_extender: //div[contains(@title,'{device_name}') and not(contains(@title,'Buttons'))]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@id,'{signal_side}')]
+    clear_watch_on_a_signal: //div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//span[contains(@id,'{signal_side}')]//span[contains(@class,'watchisset')]
+    sianl_input_device_with_text: //div[contains(@title,'{device_name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//div[contains(@id,'{signal_side}')]/span[text()='{name}']
+    signal_expand: //img[contains(@src,'add_black')]
+    signal_expand_for_logic: "//div[contains(@title,'{name}')]//ancestor::div[contains(@id,'DefaultSymbol')][1]//img[contains(@src,'add_black')]"
+    signal_collapse: //img[contains(@src,'minus_black')]
+
+    signal_parameter_input: //div[contains(@id,'param')]
+    input_field_signal: //input[contains(@id,'inputField')]
+    signal_by_num:      "//span[contains(@id,'Signal:{num}:Input')]"
+    signal_cell_by_type: "//div[contains(@class,'{type}-cell')]"
+    signal_div_by_side: "//div[contains(@id,'{signal_side}')]"
+    signal_with_underscore_by_type: "//span[contains(@id,'Signal:{type}') and contains(text(),'_')]"
+    signal_input_field_by_side: "//input[contains(@id,'inputField_signal_{side}')]"
+    inline_signal_editor: "//input[contains(@id,'inputField_signal_')]"
+    parameter_field_by_side: "//*[contains(@id,'_{parameter_side}')]"
+    parameter_input_by_side: "//*[contains(@id,'_{parameter_side}')]//input"
+    insert_multiple_signals:
+      title: //div[@data-rideid='title' and text()='Insert signals / parameters']
+      remove_title: //div[@data-rideid='title' and text()='Remove signals / parameters']
+      input: //input[contains(@id,'prompt-dlg-input')]
+      ok: //div[contains(@data-rideid,'ok')]//ancestor::button
+      yes:  //div[contains(@data-rideid,'yes')]//ancestor::button
+      ok_disabled: //div[contains(@data-rideid,'ok')]//ancestor::button[contains(@class, 'k-disabled')]
+      cancel: //div[contains(@data-rideid,'cancel')]//ancestor::button
+      
+    notification_content: (//div[@id='rootAppDiv']//div[contains(@class,'k-notification-content')])[1]
+    
+    notification: //div[@id='rootAppDiv']//div[contains(@class,'k-notification-closable')]//span[contains(text(),'{type}')]
+    notification_cancel: (//div[@id='rootAppDiv']//div[contains(@class,'k-notification-closable')][.//span[contains(text(),'{type}')]])[1]//*[contains(@class,'k-notification-actions')]
+    cancel_popup: (//div[@id='rootAppDiv']//div[contains(@class,'k-notification-closable')])[1]//*[contains(@class,'k-notification-actions')]
+    cancel_popups: //div[contains(@class,'k-notification-closable')]//*[contains(@class,'k-notification-actions')]
+    pinned_symbol:  //span[contains(@slot,'unpinned')]//span[contains(@class,'fa-thumb-tack')]
+    prefix_dialog:
+      prefix_title: //div[@data-rideid='title' and text()='Enter new signal prefix']
+
+    suffix_dialog:
+      suffix_title: //div[@data-rideid='title' and text()='Enter new signal suffix']
+
+    right_click:
+      context_menu_container: //ul[contains(@class,'k-context-menu')]
+      contextmenu_item: //div[contains(@class,'contextmenu-item')]
+      rename_signal_globally: //a[@id='Rename Signal Globally']
+      insert_signal_parameter_field: //a[@id='Insert Signal/Parameter Field']
+      insert_multiple_signal_parameter_field: //a[@id='Insert Multiple Signal/Parameter Fields']
+      set_watch: //a[@id='Set Watch']
+      delete_signal_globally: //a[@id='Delete Signal Globally']
+      pin_symbol: //a[@id='Pin symbol']
+      unpin_symbol: //a[@id='Unpin symbol']
+      paste_programming: //a[@id='Paste Programming']
+      paste_programming_disabled: //a[@id='Paste Programming']//ancestor::li[contains(@class, 'k-disabled')]
+      cut_disabled: //div[text()= 'Cut']//ancestor::li[contains(@class, 'k-disabled')]
+      paste_disabled: //div[text()= 'Paste']//ancestor::li[contains(@class, 'k-disabled')]
+      cut: //a[@id='Cut']
+
+      rename_container:
+        rename_signal: //div[contains(@data-rideid,'title') ]//img[contains(@alt,'Rename Signal')]
+        input: //input[contains(@id,'prompt-dlg-input')]
+        ok_button: //div[contains(@class,'k-dialog')]//div[contains(@data-rideid,'ok')]/ancestor::button[1]
+        cancel_button: //div[contains(@data-rideid,'cancel')]/ancestor::button[1]
+        already_exists_prompt: //div[@role='dialog'][.//div[contains(@class,'prompt-dlg-field-text') and contains(.,'Signal name already exists')]]
+        already_exists_yes: //div[@role='dialog'][.//div[contains(@class,'prompt-dlg-field-text') and contains(.,'Signal name already exists')]]//button[contains(@class,'prompt-dlg-primary-button')]
+      delete_signal_container:
+        delete_confirm_signal:  //div[contains(@data-rideid,'title')  and contains(@class,'title-warning')]
+        delete_signal_prompt: //div[contains(@id,'prompt-dlg-content')]//div[contains(@data-rideid,'prompt') and contains(text(),'Are you sure you want to delete the selected signal?')]
+        yes_button: //div[contains(@data-rideid,'ok') and contains(text(),'YES')]/ancestor::button[1]
+        cancel_button:  //div[contains(@data-rideid,'cancel') and contains(text(),'CANCEL')]/ancestor::button[1]
+
+      insert_multiple_signal_parameter_fields:  //a[@id='Insert Multiple Signal/Parameter Fields']
+      remove_signal_parameter_field: //a[@id='Remove Signal/Parameter Field']
+      delete_menu_item: //div[text()='Delete']
+      delete_menu_item_disbled: //div[text()='Delete']//ancestor::li[contains(@class, 'k-disabled')]
+      remove_signal_parameter_field_disabled: //a[@id='Remove Multiple Signal/Parameter Fields']//ancestor::li[contains(@class, 'k-disabled')]
+      remove_multiple_signal_parameter_field: //a[@id='Remove Multiple Signal/Parameter Fields']
+      remove_multiple_signal_parameter_field_disabled: //a[@id='Remove Multiple Signal/Parameter Fields']//ancestor::li[contains(@class, 'k-disabled')]
+      remove_multiple_signal_dialog:  //div[contains(@data-rideid,'title') ]//img[contains(@alt,'Remove signals')]
+      copy: //*[contains(@id,'Copy')]
+      paste: //*[contains(@id,'Paste')]
+      paste_special: //ul[contains(@class,'k-context-menu')]//a[@id='Paste Special']
+      copy_item: //ul[contains(@class,'k-context-menu')]//a[@id='Copy']
+      paste_item: //ul[contains(@class,'k-context-menu')]//a[@id='Paste']
+    parameter_field_in_symbol: "//div[contains(@title,'{name}')]//ancestor::div[contains(@id,'DefaultSymbol')]//*[contains(@id,'_{parameter_side}')]"
+
+  #==========================================================================================================================================================
+  # Speed Key message
+  #=========================================================================================================================================================
+
+  speed_key:
+    speed_key_message:  //span[@id='speedkeymessage']
+    speed_key_search_msg: //span[@id='speedkeymessage' and contains(text(), '{name}')]
+    speed_key_invalid_message:  //span[contains(@class,'error') and text()='Invalid speedkey entered']
+    speed_key_comment: //span[contains(@title,'{comment}')]
+    speed_key_folder_comment: //div[contains(text(),'{comment}')]//parent::div[contains(@id,'S-')]
+    add_multiple_copies: //div[@data-rideid='title' and text()='Add Multiple Copies']
+    multiple_logics: //div[contains(@id,'Simpl.Base.ProjectItem')]//span[contains(@title,'{comment}')]
+    pane_incomplete: //div[contains(@id,'DefaultSymbol')]//div[contains(@title,'{name}')]//ancestor::div[@id='editorDockManager']//span[contains(@slot,'pinnedHdr')][2]
+    incomplete: //div[contains(@id,'Programming')]//span[contains(@title,'Incomplete Descendants')]
+    project_wise_incomplete: //div[contains(@data-rideid,'{name}')]//following::div[contains(@id,'Programming')]//span[contains(@title,'Incomplete Descendants')]
+    logic_incomplete: //div[contains(@id,'{name}')]//span[contains(@title,'Incomplete')]
+    sub_folder_incomplete:  //div[contains(@id,'{name}')]//ancestor::li//div[contains(@id,'New Subsystem')]//span[contains(@title,'Incomplete Descendants')]
+    folder_incomplete:  //div[@id='{name}']//ancestor::li//div[@id='{name}']//span[contains(@title,'Incomplete Descendants')]
+
+ #=================================================================================================================================================================
+ # Devices
+ #=================================================================================================================================================================
+
+  devices:
+    device_spec_by_name: "//span[contains(@id,'DeviceSpec: ') and normalize-space(.)='{name}']"
+    device_spec_by_name_xpath_literal: "//span[contains(@id,'DeviceSpec: ') and normalize-space(.)={name}]"
+    third_party_tree_node_by_name: "//span[text()='{name}']"
+    third_party_ir_port_by_number: "//div[@id='Port-{port}']//div"
+    devices_js: document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component').querySelector('igc-tabs-component').querySelector('#tab-item-5').querySelector('span')
+    devices_close_button_js: |
+      (() => {
+        try {
+          const dock = document.querySelector('igc-dockmanager');
+          if (!dock || !dock.shadowRoot) return null;
+          
+          const contentPanes = dock.shadowRoot.querySelectorAll('igc-content-pane-component');
+          let devicesPane = null;
+          
+          for (let pane of contentPanes) {
+            if (pane.getAttribute('aria-label') === 'Devices') {
+              devicesPane = pane;
+              break;
+            }
+          }
+          
+          if (!devicesPane) return null;
+          
+          // Try direct button search first
+          let closeBtn = devicesPane.querySelector('button[aria-label*="close" i]');
+          if (closeBtn) return closeBtn;
+          
+          closeBtn = devicesPane.querySelector('button[title*="close" i]');
+          if (closeBtn) return closeBtn;
+          
+          // Try through header
+          const header = devicesPane.querySelector('igc-pane-header-component');
+          if (!header) return null;
+          
+          // Look for button component with close slot
+          const closeButton = header.querySelector('igc-button-component[slot="paneHeaderCloseButton"]');
+          if (!closeButton) {
+            // Try finding any button in the header
+            const anyButton = header.querySelector('button');
+            if (anyButton) return anyButton;
+          }
+          
+          if (closeButton && closeButton.shadowRoot) {
+            return closeButton.shadowRoot.querySelector('button');
+          }
+          
+          return closeButton;
+        } catch (e) {
+          console.error('Error finding close button:', e);
+          return null;
+        }
+      })()
+    devices_pane_visible_js: |
+      (() => {
+        const dock = document.querySelector('igc-dockmanager');
+        if (!dock || !dock.shadowRoot) return false;
+        
+        const contentPanes = dock.shadowRoot.querySelectorAll('igc-content-pane-component');
+        let devicesPane = null;
+        
+        for (let pane of contentPanes) {
+          if (pane.getAttribute('aria-label') === 'Devices') {
+            devicesPane = pane;
+            break;
+          }
+        }
+        
+        if (!devicesPane) return false;
+        return devicesPane.offsetParent !== null;
+      })()
+    devices_pane_header_active_js: |
+      (() => {
+        const dock = document.querySelector('igc-dockmanager');
+        if (!dock || !dock.shadowRoot) return false;
+        
+        const contentPanes = dock.shadowRoot.querySelectorAll('igc-content-pane-component');
+        let devicesPane = null;
+        
+        for (let pane of contentPanes) {
+          if (pane.getAttribute('aria-label') === 'Devices') {
+            devicesPane = pane;
+            break;
+          }
+        }
+        
+        if (!devicesPane) return false;
+        
+        const header = devicesPane.querySelector('igc-pane-header-component');
+        if (!header) return false;
+        
+        return header.hasAttribute('active');
+      })()
+    all: "//div[@id='Devices']//button//span[text()='All']"
+    category: "//div[@id='Devices']//button//span[text()='Category']"
+    all_selcted:  "//div[@id='Devices']//button[contains(@class,'k-selected')]//span[text()='All']"
+    search_box: "//input[@id='device_search_box']"
+    filter: //input[@id='device_search_box']/ancestor::div[contains(@class,'tb-icon-container')]//img[contains(@src,'filter-icon')]
+    third_library: "//input[contains(@value,'ThirdParty')]"
+    third_party_label: "//label[text()='Third-Party']" 
+    crestron: "//input[contains(@value,'Crestron')]"
+    device_library: "//div[contains(@id,'deviceLibraryTree')]//ul//li"
+    tsw1070slot1: "//div[contains(text(), 'TSW-1070 Buttons')]"
+    tsw1070device:  //div[contains(@id,'TSW-1070') and not(contains(@id,'Buttons'))]
+    tsw1060device:  //div[contains(@id,'TSW-1060') and not(contains(@id,'Buttons'))]
+    tst1080device:  //div[contains(@id,'TST-1080') and not(contains(@id,'Buttons'))]
+    slot1:  //div[contains(@id, 'Slot-01')]
+    slot2:  //div[contains(@id, 'Slot-02')]
+    slot3:  //div[contains(@id, 'Slot-03')]
+    slot4:  //div[contains(@id, 'Slot-04')]
+    slot5:  //div[contains(@id, 'Slot-05')]
+    slot6:  //div[contains(@id, 'Slot-06')]
+    slot7:  //div[contains(@id, 'Slot-07')]
+    slot8:  //div[contains(@id, 'Slot-08')]
+    slot9:  //div[contains(@id, 'Slot-09')]
+    slot10:  //div[contains(@id, 'Slot-10')]
+    slot15:  //div[contains(@id, 'Slot-15')]
+    slot1_toggle: //div[contains(@id, 'Slot-01')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]
+    slot2_toggle: //div[contains(@id, 'Slot-02')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]
+    slot2_toggle_down: //div[contains(@id, 'Slot-02')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'down')]
+    slot4_toggle: //div[contains(@id, 'Slot-04')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]
+    slot5_toggle: //div[contains(@id, 'Slot-05')]//ancestor::span[contains(@class,'k-treeview-leaf')][1]//preceding-sibling::span/span[contains(@class,'right')]
+    slot3_com1: //div[contains(@id, 'Slot-03')]//following::div[contains(@id, 'COM-01')]
+    slot3_com2: //div[contains(@id, 'Slot-03')]//following::div[contains(@id, 'COM-02')]
+    slot3_com3: //div[contains(@id, 'Slot-03')]//following::div[contains(@id, 'COM-03')]
+    group_by: //label[text()='Group By']
+    type: //span[text()='Type']
+    manufacturer: //span[text()='Manufacturer']
+    control_method: //label[text()='Control Method']
+    folder_icon:  //span[contains(@class,'fa-folder-o')]
+    device_list: //span[contains(@id, 'DeviceSpec:')]
+    tsw1070_label:      //span[text()='TSW-1070']
+    xpanel_tree_node:   //div[contains(@id,'XPanel')]
+    xpanel_label:       //span[text()='XPanel']
+    cresnet_amp_label:  //span[text()='C2N-AMP-6x100 (Cresnet)']
+    cresnet_in_tree:    //div[contains(@id,'(Cresnet)')]
+    slot_toggle_right:  //div[contains(@id,'{slot}')]//parent::span[contains(@class,'k-treeview-leaf')]//preceding-sibling::span/span[contains(@class,'right')]
+    slot_toggle_down:  //div[contains(@id,'{slot}')]//parent::span[contains(@class,'k-treeview-leaf')]//preceding-sibling::span/span[contains(@class,'down')]
+#===========================================================================================================================================================
+  ##  Logics
+#==============================================================================================================================================================
+  logics:
+    interlock:                          //div[contains(@id," Interlock")]
+    memory_interlock:                   //div[contains(@id,'Memory Interlock')]
+    analog_buffer:                      //div[contains(@id,'Analog Buffer')]
+    analog_2s_offset: //div[contains(@id,"Analog 2's Offset Convertor")]
+    analog_initilize:                   //div[contains(@id,'Analog Initialize')]
+    discrete_serial_send:               //div[contains(@id,'Multiple Discrete Serial Send')]
+    signal_debugger_with_label:         //div[contains(@id,'Signal Debugger with Label')]
+    toggle_symbol:                      //div[contains(@id,'Simpl') and contains(text(),'Toggle')]
+    toggle:                             //div[contains(@id,'Toggle')]
+    jk_flip_flop:                       //div[contains(@id,'JK Flip Flop')]
+    serial_io:                          //div[contains(@id,'Serial I/O')]
+    stepper_with_progress:              //div[contains(@id,'Stepper with Progress')]
+    simpl_logic_name:                   "//div[contains(@id,'Simpl') and contains(text(),'{name}')]"
+    memory_interlock_incomplete_icon:   "//div[contains(@id,'Memory Interlock')]//child::span[contains(@title,'Incomplete')]"
+    generic_logic_title:                "//div[contains(@title,'{name}')]"
+    generic_logic_title_no_extender:    "//div[contains(@title,'{name}') and not(contains(@title,'Buttons'))]"
+    parameter_target_by_title_and_id:   "//div[contains(@title,'{title}') and contains(@id,'{id}')]"
+    multiple_serial_send:               //div[contains(@id,'Multiple Serial Send')]
+    analog_flip:                        //div[contains(@id,'Analog Flip')]
+    analog_flip_parent_span:            //div[contains(@id,'Analog Flip')]//ancestor::span[1]
+    analog_flip_moved_to_folder:        //div[contains(@id,'Analog Flip') and contains(@id,'S-')]
+    analog_flip_is_last:                "//div[contains(@id,' : {folder_name}')]/ancestor::li[1]//li[.//div[contains(@id,' : Analog Flip')]]/following-sibling::li"
+    mss_before_analog_flip:             "//div[contains(@id,' : {folder_name}')]/ancestor::li[1]//li[.//div[contains(@id,' : Analog Flip')]]/preceding-sibling::li[.//div[contains(@id,' : Multiple Serial Send')]]"
+    mi_before_analog_flip:              "//div[contains(@id,' : {folder_name}')]/ancestor::li[1]//li[.//div[contains(@id,' : Analog Flip')]]/preceding-sibling::li[.//div[contains(@id,' : Memory Interlock')]]"
+
+#===========================================================================================================================================================
+#  Modules
+#==============================================================================================================================================================
+  modules:
+    Animator: //div[contains(@id,'Animator')]
+    numeric_keypad_12btn:               //div[contains(@id,'12-button Numeric Keypad')]
+    keypad_last_in_folder:              "//div[contains(@id,' : {folder_name}')]/ancestor::li[1]//li[.//div[contains(@id,'12-button Numeric Keypad')]]/following-sibling::li"
+    kendo_separator:                    //li[contains(@class,'k-item') and contains(@class,'k-separator')]
+    generic_logic_title:                //div[contains(@title,'{name}')]
+    folder_div:                         "//div[contains(@id,' : {folder_name}')]"
+    keypad_in_folder:                   "//li[.//div[contains(@id,' : {folder_name}')]]//ul//div[contains(@id,'12-button Numeric Keypad')]"
+    analog_flip_in_folder:              "//li[.//div[contains(@id,' : {folder_name}')]]//ul//div[contains(@id,'Analog Flip')]"
+    analog_flip_not_at_root:            "//div[@id='Programming']//following-sibling::ul/li[not(.//div[contains(@id,' : {folder_name}')])]//div[contains(@id,'Analog Flip')]"
+    keypad_under_folder:                "//div[contains(@id,' : {folder_name}')]/ancestor::li[1]//descendant::div[contains(@id,'12-button Numeric Keypad')]"
+  
+
+ #=================================================================================================================================================================
+ # Programming
+ #=================================================================================================================================================================
+  programming:
+    symbol_spec_by_name: "//span[contains(@id,'SymbolSpec:') and normalize-space(.)='{name}']"
+    symbol_spec_text_by_name: "//span[contains(@id,'SymbolSpec:') and text()='{name}']"
+    symbol_spec_zero_by_prefix: "//span[contains(@id,'SymbolSpec:0') and contains(text(),'{name}')]"
+    symbol_spec_by_id_and_name: "//span[contains(@id,'SymbolSpec:{spec_id}') and contains(text(),'{name}')]"
+    programming_search_box: //input[@id='symbol_search_box']
+    all: //div[@id='Programming']//button//span[text()='All']
+    all_slected: //div[@id='Programming']//button[contains(@class,'k-selected')]//span[text()='All']
+    device_library_grid: //div[contains(@id,'device-library-toggle-grid')]
+    logic: //input[@type='radio' and @value='Logic']
+    modules: //input[@type='radio' and @value='Modules']
+    modules_form: //label[text()='Show Modules From']
+    module_container: //label[contains(@class,'title-bold') and contains(text(),'Module')]
+    module_from:  //label[text()='Show Modules From']
+    sdk:  //span[text()='SDK']
+    user: //span[text()='User']
+    project:  //span[text()='Project']
+    local:  //span[text()='Local']
+    user_disabled: //span[text()='User']//ancestor::button[@aria-disabled='true']
+    project_disabled: //span[text()='Project']//ancestor::button[@aria-disabled='true']
+    simpl:  //span[text()='SIMPL']
+    simpleplus: //span[text()='SIMPL+']
+    net:  //span[text()='.Net']
+    simpl_disabled:  //span[text()='SIMPL']//ancestor::button[@aria-pressed='false']
+    simpleplus_disabled:  //span[text()='SIMPL+']//ancestor::button[@aria-pressed='false']
+    net_disabled: //span[text()='.Net']//ancestor::button[@aria-disabled='true']
+    category: //div[@id='Programming']//button//span[text()='Category']
+    category_slected: //div[@id='Programming']//button[contains(@class,'k-selected')]//span[text()='Category']
+    show_driver_from:   //label[text()='Show Drivers From']
+    logic_template_cell: "//span[contains(@class,'template-cell-text') and text()='{name}']"
+    logic_workspace_item: "//div[contains(@class,'project-workspace-item') and contains(@id,': {name}')]"
+    device_workspace_item: "//div[contains(@class,'project-workspace-item') and contains(@id,'{name}')]"
+
+
+  #=========================================================================================================================================================
+  # Build Out Put Pane
+  #=========================================================================================================================================================
+
+  build_output:
+    build_output_pane:  //div[@id='build-output-pane']
+    console_output_id:  //div[contains(@id,'console-output-id')]
+    console_output_build_finished:  //div[contains(@id,'console-output-id') and contains(.,'{project_name}.lpz')]
+    console_output_build_in_progress:  //div[@role='progressbar' and contains(@class, 'indeterminate')]
+    console_output_build_with_errors:  //div[contains(@id,'console-output-id')  and contains(text(),'Build Finished with Errors')]
+    console_output_build_with_warning:  //div[contains(@id,'console-output-id')  and contains(text(),'WARNING')]
+    console_output_clean_finished:  //*[@id="console-output-id" and contains(text(),'Clean project finished' )]
+    console_output_compile_time:  //div[contains(@id,'console-output-id') and contains(.,'Compile Time:')]
+    console_output_output_file_location:  //div[contains(@id,'console-output-id') and contains(.,'output file location:')]
+  
+
+  #====================================================================================================================================================================
+  # Notification
+  #====================================================================================================================================================================
+
+  notification:
+    unable_1_output:  //div[contains(@class,'k-notification-content')]//span[contains(text(),'Unable to route "1" on outputs')]
+    cannot_route:  //div[contains(@class,'k-notification-content')]//span[contains(text(),'Cannot route signal')]
+    no_oopsite_join:  //div[contains(@class,'k-notification-content')]//span[contains(text(),'No opposite join found')]
+  
+
+  #=====================================================================================================================================================
+  #About
+  about_container:
+    about_layout: //div[contains(@class,'about-layout')]
+    close:       //div[contains(@class,'about-omni-dialog')]//button[contains(@class,'k-window-titlebar-action')]
+
+  #====================================================================================================================================================
+  #Search And Replace
+
+  search_and_replace:
+    title: //div[@data-rideid='search-prompt-dlg-title' and text()='Search & Replace']
+    search_input:  //div[contains(@data-rideid,'searchtextbox')]//parent::div//input[contains(@id,'input')]
+    replace_input:  //div[contains(@data-rideid,'replacetextbox')]//following-sibling::span//input
+    ok: //div[contains(@data-rideid,'search-button') and contains(text(),'Ok')]
+    search_disabled: //button[.//div[contains(@data-rideid,'search-button')]]
+    cancel: //div[contains(@data-rideid,'cancel-button') and contains(text(),'Cancel')]
+
+  #====================================================================================================================================================
+  #Find a Program
+  
+  find_a_program:
+    title: //div[@data-rideid='findsymbol-dlg-title' and text()='Find in Program']
+    find_input:  //input[@id='prompt-dlg-input']
+    symbol_name:  //input[@id='includeSymbolNumberCheckbox']
+    comments: //input[@id='includeCommentCheckbox']
+    find: //div[contains(@data-rideid,'findsymbol-dlg-find-button') and contains(text(),'Find')]
+    cancel: //div[contains(@data-rideid,'findsymbol-dlg-cancel-button') and contains(text(),'Cancel')]
+    find_disabled: //button[.//div[contains(@data-rideid,'findsymbol-dlg-find-button')]]
+
+  #======================================================================================================================================================
+
+  #====================================================================================================================================================
+  #Confirm Dialog
+  
+  confirm_dialog:
+    title: //div[@data-rideid='title' and text()='Confirm Change']
+    confirm_yes:  //div[contains(@data-rideid,'ok') and text()='YES']/ancestor::button[1]
+    cancel: //div[contains(@data-rideid,'cancel') and contains(text(),'CANCEL')]/ancestor::button[1]
+    Cancel_X_Button: //img[@alt='prompt-dlg-close']
+
+  # Generic prompt dialog by title text, e.g. 'Expand Symbol?', 'Confirm Overwrite', 'Skip Incompatible Signals?'; button is ok/no/cancel.
+  prompt_dialog:
+    title: //div[@role='dialog']//div[@data-rideid='title' and contains(normalize-space(.),'{title}')]
+    button: //div[@role='dialog'][.//div[@data-rideid='title' and contains(normalize-space(.),'{title}')]]//div[@data-rideid='{button}']/ancestor::button[1]
+    any_visible: //div[@role='dialog' and contains(@class,'k-dialog')]
+
+  #======================================================================================================================================================
+
+  #====================================================================================================================================================
+  #Delete Device Dialog
+  
+  delete_device_dialog:
+    title: //div[@data-rideid='title' and text()='Delete Symbol']
+    title_1: //div[@data-rideid='title' and text()='Delete Device']
+    confirm_yes:  //div[(@data-rideid='ok') and text()='YES']
+    cancel: //div[@data-rideid='cancel' and contains(text(),'CANCEL')]
+    Cancel_X_Button: //img[@alt='prompt-dlg-close']
+
+  #======================================================================================================================================================
+
+  #====================================================================================================================================================
+  #Over Write Confirm Dialog
+  
+  overwrite_dialog:
+    confirm_title: //div[@data-rideid='title' and text()='Confirm Overwrite']
+    title: //div[@data-rideid='title' and text()='Overwrite Signals?']
+    confirm_yes:  //div[contains(@data-rideid,'ok') and text()='YES']/ancestor::button[1]
+    confirm_no:  //div[contains(@data-rideid,'no') and text()='NO']/ancestor::button[1]
+    cancel: //div[contains(@data-rideid,'cancel') and contains(text(),'CANCEL')]/ancestor::button[1]
+
+  # Shown by Paste Programming: "Are you sure you want to overwrite all signals and/or parameters on symbol ..."
+  copy_programming_dialog:
+    title: //div[@data-rideid='title' and normalize-space(.)='Copy Programming']
+    ok_button: //div[@role='dialog'][.//*[normalize-space(.)='Copy Programming']]//button[contains(@class,'prompt-dlg-primary-button') or normalize-space(.)='OK']
+    cancel_button: //div[@role='dialog'][.//*[normalize-space(.)='Copy Programming']]//button[contains(@class,'prompt-dlg-secondary-button') or normalize-space(.)='CANCEL']
+
+  #======================================================================================================================================================
+
+  #====================================================================================================================================================
+  #Expand parameter Dialog
+  
+  expand_signal_dialog:
+    title: //div[@data-rideid='title' and text()='Expand Signals?']
+    parameter_title: //div[@data-rideid='title' and text()='Expand Parameters?']
+    confirm_yes:  //div[contains(@data-rideid,'ok') and text()='YES']/ancestor::button[1]
+    confirm_no:  //div[contains(@data-rideid,'no') and text()='NO']/ancestor::button[1]
+    cancel: //div[contains(@data-rideid,'cancel') and contains(text(),'CANCEL')]/ancestor::button[1]
+
+
+  #======================================================================================================================================================
+
+  #====================================================================================================================================================
+  #No Room for Resizing Dialog
+  
+  no_room_for_resizing_dialog:
+    title: //div[@data-rideid='title' and text()='No Room For Resizing']
+    confirm_yes:  //div[contains(@data-rideid,'ok') and text()='YES']/ancestor::button[1]
+    cancel: //div[contains(@data-rideid,'cancel') and contains(text(),'CANCEL')]/ancestor::button[1]
+    
+  #======================================================================================================================================================
+
+  #====================================================================================================================================================
+  #Skip Incompatible Signals Dialog
+  
+  skip_incompatible_signals_dialog:
+    title: //div[@data-rideid='title' and text()='Skip Incompatible Signals?']
+    confirm_yes:  //div[contains(@data-rideid,'ok') and text()='YES']/ancestor::button[1]
+    cancel: //div[contains(@data-rideid,'cancel') and contains(text(),'CANCEL')]/ancestor::button[1]
+
+
+#====================================================================================================================================================
+  #Skip Incompatible Parameters Dialog
+  
+  skip_incompatible_parameters_dialog:
+    title: //div[@data-rideid='title' and text()='Skip Incompatible Parameters?']
+    confirm_yes:  //div[contains(@data-rideid,'ok') and text()='YES']/ancestor::button[1]
+    cancel: //div[contains(@data-rideid,'cancel') and contains(text(),'CANCEL')]/ancestor::button[1]
+
+  #====================================================================================================================================================
+  #Paste Special Dialog
+  
+  paste_special_dialog:
+    title: //div[@data-rideid='pastespecial-dialog-title' and text()='Paste Special']
+    increment_first_radio: //input[@type='radio' and @value='First']
+    increment_first_radio_disabled: //input[@type='radio' and @value='First' and @aria-disabled='true']
+    increment_first_radio_label: //label[contains(text(),'Increment First Numeric Component')]
+    increment_last_radio: //input[@type='radio' and @value='Last']
+    increment_last_radio_label: //label[contains(text(),'Increment Last Numeric Component')]
+    number_of_copies_input: //input[@id='numberOfCopiesTextBox']
+    increment_signal_name_checkbox: //input[@id='incrementSignalNameCheckbox' and  @aria-checked='true']
+    numeric_compoenet_increment_first: //input[@value='First']
+    numeric_compoenet_increment_last: //input[@value='Last']
+    inputs: //input[@id='includeInputsCheckbox' and @aria-checked='true']
+    outputs: //input[@id='includeOutputsCheckbox' and @aria-checked='true']
+    parameters: //input[@id='includeParametersCheckbox' and @aria-checked='true']
+    symbol_comment: //input[@id='includeCommentsCheckbox' and @aria-checked='true']
+    ok_button: //button[@id='pastespecialOkButton']
+    cancel_button: //button[@id='pastespecialCancelButton']
+
+
+
+
+  #====================================================================================================================================================
+  #Add Multiple Dialog
+  
+  add_multiple_dialog:
+    title: //div[@data-rideid='title' and text()='Add Multiple Copies']
+    prompt_input: //input[contains(@id,'prompt-dlg-input')]
+    ok_button: //div[contains(@data-rideid,'ok')]//ancestor::button
+    ok_button_disabled: //div[contains(@data-rideid,'ok')]//ancestor::button[contains(@class, 'k-disabled')]
+    ok_button_parent_disabled: //button[.//div[contains(@data-rideid,'ok')]]
+    cancel_button: //div[contains(@data-rideid,'cancel')]//ancestor::button
+    close_button: //img[@alt='prompt-dlg-close']
+    label_error: //div[@role='dialog']//*[contains(@class, 'label-error')]
+    textbox_error_focus: //span[contains(@class, 'textbox-error') and contains(@class, 'k-focus')]
+    textbox_error_blur: "//span[contains(@class, 'textbox-error') and not(contains(@class, 'k-focus'))]"
+    find_button_disabled: //button[.//div[contains(@data-rideid,'findsymbol-dlg-find-button')]]
+    search_button_disabled: //button[.//div[contains(@data-rideid,'search-button')]]
+
+  #Add Multiple Devices Dialog (Shift + Double Click on a device in the Device Library / Add Device dialog)
+
+  add_multiple_devices_dialog:
+    title: //div[@data-rideid='title' and contains(normalize-space(.),'Add Multiple Devices')]
+    quantity_input: //div[contains(@class,'prompt-dlg')]//input[@id='prompt-dlg-input']
+    ok_button: //div[contains(@class,'prompt-dlg')]//div[@data-rideid='ok']/ancestor::button
+    ok_button_disabled: //div[contains(@class,'prompt-dlg')]//div[@data-rideid='ok']/ancestor::button[@disabled or contains(@class,'k-disabled')]
+    cancel_button: //div[contains(@class,'prompt-dlg')]//div[@data-rideid='cancel']/ancestor::button
+    error_label: //div[contains(@class,'prompt-dlg')]//label[contains(@class,'label-error')]
+    notification: //div[contains(concat(' ', normalize-space(@class), ' '), ' k-notification ')]
+    notification_with_text: //div[contains(concat(' ', normalize-space(@class), ' '), ' k-notification ') and contains(normalize-space(.),'{text}')]
+    
+#====================================================================================================================================================
+  #CH5 SDK Missing Dialog
+  
+  ch5_sdk_dialog:
+    title: //div[text()='Warning']
+    second_title: //div[contains(@class,'k-dialog-content') and contains(.,'Minimum CH5 version is 2.4.0')]
+    confirm_yes:  //button[text()='OK']
+
+#====================================================================================================================================================
+  #Legacy SIMPL Archive Import Error Dialog (verified live: password-protected/encrypted archive and OOTBF
+  #control-system archives both surface this same alertdialog with a scenario-specific message and single OK button)
+
+  import_error_dialog:
+    title: //div[@role='alertdialog']//div[contains(@class,'k-dialog-title') and text()='Error']
+    message: //div[@role='alertdialog']//div[contains(@class,'k-dialog-content')]
+    ok_button: //div[@role='alertdialog']//div[contains(@class,'k-dialog-actions')]//button[contains(.,'OK')]
+
+#====================================================================================================================================================
+  #Import SMW Progress Dialog (shown while a legacy SIMPL archive is being imported; disappears once import completes)
+
+  import_smw_progress_dialog:
+    title: //div[@data-rideid='import-smw-dlg-title']
+    cancel_button: //button[contains(@class,'import-smw-cancel-btn')]
+    close_button: //img[@alt='prompt-dlg-close']
+    progress_percent: //span[@class='progress-percent']
+    progress_percent_100: //span[@class='progress-percent' and text()='100%']
+
+#====================================================================================================================================================
+  #Open Existing Solution Dialog
+  
+  open_existing_solution_dialog:
+    title: //div[contains(@class,'k-window-titlebar')]//span[contains(@class,'k-window-title') and text()='Open Existing Solution']
+    title_1: //div[contains(@class,'k-window-titlebar')]//span[contains(@class,'k-window-title') and text()='Open']
+    solution_name_path: //input[@id='open-solution-path-input']
+    open_btn:  //div[@class='open-solution-buttons']//span[text()='Open']
+    close_btn:  //div[@class='open-solution-buttons']//span[text()='Close']
+
+#====================================================================================================================================================
+  #Open Existing Solution Dialog
+  
+  save_as_dialog:
+    title: //div[contains(@class,'k-window-titlebar')]//strong[contains(@class,'save-as-window-title') and text()='Save As']
+    unlink_ui_projects_checkbox: //input[@id='saveAsCheckBoxUnlinkUiProjects']
+    add-to_existing_solution_checkbox: //input[@id='existingSolutionCheckBox']
+    new_project_name: //input[@id='project-name-input']
+    project_directory: //input[@title='project-directory']
+    confirm_yes:  //div[@data-rideid='ok' and text()='YES']
+    cancel_btn:  //div[@data-rideid='save-as-cancel-button']/ancestor::button
+    no_btn:  //div[@data-rideid='no' and text()='NO']
+    save_btn: //div[@data-rideid='save-as-button' and text()='SAVE']
+
+#====================================================================================================================================================
+  #Device Duplicate Programming Dialog
+  
+  device_duplicate_programming_dialog:
+    title: //div[contains(@class,'k-window-titlebar')]//div[contains(@class,'prompt-dlg-title-medium') and text()='Duplicate Device Programming']
+    confirmation_yes_button: //div[@role='dialog'][.//div[contains(@class,'prompt-dlg-title-medium') and text()='Duplicate Device Programming']]//button[contains(@class,'prompt-dlg-primary-button')]
+    confirmation_no_button: //div[@role='dialog'][.//div[contains(@class,'prompt-dlg-title-medium') and text()='Duplicate Device Programming']]//button[contains(@class,'prompt-dlg-secondary-button')]
+    removal_list: "//div[@role='dialog'][.//div[@data-rideid='title' and normalize-space(.)='Duplicate Device Programming']][.//div[normalize-space(.)='Devices which will get removed:']]//div[@data-rideid='prompt-list-items']"
+    removal_continue_button: "//div[@role='dialog'][.//div[@data-rideid='title' and normalize-space(.)='Duplicate Device Programming']][.//div[@data-rideid='prompt-list-items']]//div[@data-rideid='ok' and normalize-space(.)='CONTINUE']/ancestor::button[1]"
+    removal_cancel_button: "//div[@role='dialog'][.//div[@data-rideid='title' and normalize-space(.)='Duplicate Device Programming']][.//div[@data-rideid='prompt-list-items']]//div[@data-rideid='cancel' and normalize-space(.)='CANCEL']/ancestor::button[1]"
+    add_signal_prefix_checkbox: //input[@id='addSignalPrefixCheckbox']
+    add_signal_prefix_textbox: //input[@id='addSignalPrefixTextbox']
+    add_signal_suffix_checkbox: //input[@id='addSignalSuffixCheckbox']
+    add_signal_suffix_textbox: //input[@id='addSignalSuffixTextbox']
+    replace_signal_name_checkbox: //input[@id='replaceSignalNameCheckbox']
+    replace_signal_name_textbox: //input[@id='replaceSignalNameTextbox']
+    with_signal_name_textbox: //input[@id='withSignalNameTextbox']
+    naming_ok_button: //button[@id='duplicate-device-OkButton']
+    naming_cancel_button: //button[@id='duplicate-device-CancelButton']
+
+#====================================================================================================================================================
+  #Close Page Dialog
+  
+  close_page_dialog:
+    title: //div[contains(@class,'k-window-titlebar')]//strong[contains(text(),'Save Changes?')]
+    confirm_save:  //button[contains(@class, 'save-button')]//span[text()='Save']
+    confirm_discard:  //button//span[text()='Discard']
+    close_btn:  //button//span[text()='Cancel']
+    
+#======================================================================================================================================================
+
+  component:
+    # -------------------- Component -------------------------------------------
+    animation_component: xpath=//img[@alt='animation']
+    background_component: xpath=//img[@alt='background']
+    button_component: xpath=//img[@alt='button']
+    button_list_component: xpath=//img[@alt='button_list']
+    color_chip_component: xpath=//img[@alt='color_chip']
+    color_picker_component: xpath=//img[@alt='color_picker']
+    datetime_component: xpath=//img[@alt='datetime']
+    dpad_component: xpath=//img[@alt='dpad']
+    formatted_text_component: xpath=//img[@alt='text']
+    html_header_component: xpath=//img[@alt='Header']
+    html_text_component: xpath=//img[@alt='Text']
+    image_component: xpath=//img[@alt='image']
+    keypad_component: xpath=//img[@alt='keypad']
+    segmented_gauge_component: xpath=//img[@alt='segmented_gauge']
+    signal_gauge_component: xpath=//img[@alt='signal_gauge']
+    slider_component: xpath=//img[@alt='slider']
+    tab_button_component: xpath=//img[@alt='tab_button']
+    text_input_component: xpath=//img[@alt='text_input']
+    toggle_component: xpath=//img[@alt='toggle']
+    video_component: xpath=//img[@alt='video']
+    widget_component: xpath=//div[@labeltext='WIDGETNAME']//img[contains(@src, 'widget')]
+    widget_list_component: xpath=//img[@alt='widget_list']
+    wifi_signal_component: xpath=//img[@alt='wifi_signal']
+
+  # ============================================================================
+  # Canvas Related
+  # ============================================================================
+  canvas:
+    canvas_adv_silder_off: xpath=//ch5-slider-button[@key="off"]
+    canvas_adv_silder_on: xpath=//ch5-slider-button[@key="on"]
+    canvas_animation: xpath=//ch5-animation
+    canvas_background: xpath=//ch5-background
+    canvas_button: xpath=//ch5-button
+    canvas_button_div: xpath=//ch5-button/div
+    canvas_button_list: xpath=//ch5-button-list
+    canvas_color_chip: xpath=//ch5-color-chip
+    canvas_color_picker: xpath=//ch5-color-picker
+    canvas_component_arrow_up: xpath=//div[@class='fa fa-arrow-up gjs-toolbar-item']
+    canvas_component_arrows: xpath=//div[@class='fas fa-arrows-alt gjs-toolbar-item']
+    canvas_component_clone: xpath=//div[@class='fa fa-clone gjs-toolbar-item']
+    canvas_component_glyphbar: xpath=//div[@class='gjs-toolbar']
+    canvas_component_plus: xpath=//div[@class="fa fa-plus gjs-toolbar-item"]
+    canvas_component_trash: xpath=//div[@class='fas fa-trash gjs-toolbar-item']
+    canvas_datetime: xpath=//ch5-datetime
+    canvas_dpad: xpath=//ch5-Dpad
+    canvas_dpad_center: xpath=//ch5-dpad-button[contains(@componentname, 'Center')]
+    canvas_dpad_down:  xpath=//ch5-dpad-button[contains(@componentname, 'Down')]
+    canvas_dpad_left:  xpath=//ch5-dpad-button[contains(@componentname, 'Left')]
+    canvas_dpad_right:  xpath=//ch5-dpad-button[contains(@componentname, 'Right')]
+    canvas_dpad_up: xpath=//ch5-dpad-button[contains(@componentname, 'Up')]
+    canvas_dragging_y: xpath=//div[@id='draggingyGutter']
+    canvas_formatted_text: xpath=//ch5-text
+    canvas_html_header: xpath=//*[@data-gjs-type="html-header"]
+    canvas_html_text: xpath=//div[@data-gjs-type='html-text']
+    canvas_iframe: xpath=//iframe[@class='gjs-frame']
+    canvas_image: xpath=//ch5-image
+    canvas_keypad: xpath=//ch5-keypad
+    canvas_keypad_button: xpath=//ch5-keypad-button
+    canvas_only: xpath=//div[@class='gjs-cv-canvas__frames']
+    canvas_resizer: xpath=//div[@class='gjs-resizer-c']
+    canvas_resizer_bottom_center: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-bc']
+    canvas_resizer_bottom_left: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-bl']
+    canvas_resizer_bottom_right: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-br']
+    canvas_resizer_center_left: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-cl']
+    canvas_resizer_center_right: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-cr']
+    canvas_resizer_class: xpath=//div[@class='gjs-resizer-c']/i[contains(@class, 'gjs-resizer-h')]
+    canvas_resizer_top_center: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-tc']
+    canvas_resizer_top_left: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-tl']
+    canvas_resizer_top_right: xpath=//i[@class='gjs-resizer-h gjs-resizer-h-tr']
+    canvas_segmented_gauge: xpath=//ch5-segmented-gauge
+    canvas_slider: xpath=//ch5-slider
+    canvas_signal_gauge: xpath=//ch5-signal-level-gauge
+    canvas_tab_button: xpath=//ch5-tab-button
+    canvas_text_input: xpath=//ch5-textinput
+    canvas_toggle: xpath=//ch5-toggle
+    canvas_video: xpath=//ch5-video
+    canvas_wrapper: "//div[@data-gjs-type='wrapper' and @style='overflow: visible;']"
+    canvas_widget: xpath=//ch5-template
+    canvas_widget_canvas:  xpath=//div[@data-gjs-type='widgetContainer']
+    canvas_widget_list: xpath=//ch5-subpage-reference-list
+    canvas_wifi_signal: xpath=//ch5-wifi-signal-level-gauge
+    canvas_window: xpath=//div[@class='gjs-cv-canvas']
+    component_icon: //i[contains(@class, 'ICON_NAME')]
+    page_tab_close: xpath=//span[@data-rideid='tab_page_PAGENAME']//../button[contains(@class, 'close-button')]
+    style_attribute: [style]
+
+  # ============================================================================
+  # COMPONENT SETTINGS PROPERTIES
+  # ============================================================================
+
+  component_property:
+    comp_settings:  //span[@title='Settings']
+    settings_properties:  "//div[@class='gjs-trt-trait__wrp gjs-trt-trait__wrp-' and not(contains(@style, 'display: none;'))]//div[@class='gjs-label']"
+    settings_input_values:  //div[@title='Component Name']//parent::div[@class='gjs-label-wrp']//following-sibling::div//input
+    settings_select_values: //div[@class='gjs-label']/parent::div/following-sibling::div//select
+    stretch:  //*[@title="Stretch"]/parent::div/following-sibling::div//select
+    handle_shape: //*[@title='Handle Shape']/parent::div/following-sibling::div//select
+    title:  //*[@title='Title']/parent::div/following-sibling::div//input
+    connected_to: //select[@id='connectionParentId']
+    slot: //select[@id='connectionAddressId']
+    ui_project_contract:  //div[contains(@data-rideid, 'UI Project')]/span[contains(@class, 'k-i-caret-alt-right')]
+    zrc_project_contract:  //div[contains(@data-rideid, 'Zoom Room Control')]/span[contains(@class, 'k-i-caret-alt-right')]
+    count:  //div[@title='Count']//following-sibling::div//input
+    dpad_keypad_digital_start_join:  //*[contains(@id, 'sendeventonclickstartbtContractJoin')]
+    btn_press_contract_join: //*[@data-rideid= 'join_sendeventonclick_contract']
+    toggle_press_contract_join: //*[contains(@id, 'sendeventonclickbtContractJoin')]
+    button_list_contract_join: //*[contains(@id, 'buttonsendeventonclickbtContractJoin')]
+    delete_component: //div[@class='fas fa-trash gjs-toolbar-item']
+    select_component: //*[@componentname="{component}"]
+    iframe_canvas:  //iframe[@class='gjs-frame']
+    #componentname:  //*[@title="Component Name"]/parent::*/following-sibling::*//input
+    componentname_input:  //div[contains(@class,'gjs-trt-trait__wrp-componentName')]//input[@type='text']
+    widget_select:  //div[contains(@class,'gjs-label') and normalize-space(.)='Widget']/ancestor::div[contains(@class,'gjs-label-wrp')]/following-sibling::div[contains(@class,'gjs-field-wrp')]//select
+    widget_global_contract:  //div[contains(@class,'gjs-label') and normalize-space(.)='Global Contract']/ancestor::div[contains(@class,'gjs-label-wrp')]/following-sibling::div[contains(@class,'gjs-field-wrp') and contains(@class,'select')]//select
+  # ============================================================================
+  # SIGNAL ROUTING
+  # ============================================================================
+  signal_routing:
+    pane_container:                    //div[@id='signal-routing-pane' or @slot='Signal Routing']
+    pane_title:                        //div[@id='signal-routing-pane' or @slot='Signal Routing']//div[@class='signal-routing-title-container']
+    grid_table:                        //div[@id='signal-routing-pane' or @slot='Signal Routing']//table[@role='presentation']
+    grid_table_body:                   //div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']
+    grid_rows:                         //div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row']
+    grid_row_by_index:                 (//div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row'])[{row_index}]
+    grid_selected_row:                 "//div[@id='signal-routing-pane' or @slot='Signal Routing']//div[contains(@class,'k-grid-content')]//tr[contains(@class,'k-selected') or @aria-selected='true'] | //div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row' and (contains(@class,'k-selected') or @aria-selected='true')]"
+    row_icon_by_rideid:                //div[@id='signal-routing-pane' or @slot='Signal Routing']//span[contains(@class,'signal-routing-image') and @data-rideid='{rideid}']
+    row_arrow_icon_by_rideid:          //div[@id='signal-routing-pane' or @slot='Signal Routing']//span[contains(@class,'signal-routing-image') and @data-rideid='{rideid}']//img[contains(@src,'signal_trace_arrow')]
+    location_cell_by_row_index:        (//div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row'])[{row_index}]//td[@role='gridcell' and @data-col-index='1']//span[contains(@class,'template-cell-text')]
+    name_cell_by_row_index:            (//div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row'])[{row_index}]//td[@role='gridcell' and @data-col-index='2']//span[contains(@class,'template-cell-text')]
+    prompt_cell_by_row_index:          (//div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row'])[{row_index}]//td[@role='gridcell' and @data-col-index='3']//span[contains(@class,'template-cell-text')]
+    comment_cell_by_row_index:         (//div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row'])[{row_index}]//td[@role='gridcell' and @data-col-index='4']//span[contains(@class,'template-cell-text')]
+    row_by_values:                     //div[@id='signal-routing-pane' or @slot='Signal Routing']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']//tr[@role='row' and .//td[@data-col-index='1']//span[normalize-space(.)='{location}'] and .//td[@data-col-index='2']//span[normalize-space(.)='{name}'] and .//td[@data-col-index='3']//span[normalize-space(.)='{prompt}']]
+    header_row:                        //div[@id='signal-routing-pane' or @slot='Signal Routing']//table[@role='presentation']//thead[@role='rowgroup']//tr[@role='row']
+    select_column_header:              //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-col-index='0']
+    location_column_header:            //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='Location']
+    name_column_header:                //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='Name']
+    prompt_column_header:              //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='Prompt']
+    comment_column_header:             //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='Comment']
+    location_column_sorted_asc:        //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='Location' and @aria-sort='ascending']
+    sorted_column_by_name:             //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='{column_name}' and @aria-sort!='none']
+    sort_icon_by_name:                 //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='{column_name}' and @aria-sort!='none']//span[contains(@class,'k-icon') and (contains(@class,'k-i-sort-asc-small') or contains(@class,'k-i-sort-desc-small'))]
+    sort_icon_asc_by_name:             //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='{column_name}' and @aria-sort='ascending']//span[contains(@class,'k-icon') and contains(@class,'k-i-sort-asc-small')]
+    sort_icon_desc_by_name:            //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='{column_name}' and @aria-sort='descending']//span[contains(@class,'k-icon') and contains(@class,'k-i-sort-desc-small')]
+    column_resizer_by_name:            //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='{column_name}']//span[contains(@class,'k-column-resizer')]
+    column_header_by_name:             //div[@id='signal-routing-pane' or @slot='Signal Routing']//th[@role='columnheader' and @data-text='{column_name}']
+    track_signal_checkbox:             //input[@id='signal-routing-pane-checkbox-TrackEditorView']
+    always_open_symbol_checkbox:       //input[@id='signal-routing-pane-checkbox-AlwaysOpen']
+    do_not_go_to_symbol_checkbox:      //input[@id='signal-routing-pane-checkbox-DoNotGoTo']
+    goto_button:                       //div[@id='signal-routing-pane' or @slot='Signal Routing']//div[@data-rideid='signal-routing-goto-button']/ancestor::button[1]
+    comment_out_button:                //div[@id='signal-routing-pane' or @slot='Signal Routing']//div[@data-rideid='signal-routing-comment-out-button']/ancestor::button[1]
+    open_all_button:                   //div[@id='signal-routing-pane' or @slot='Signal Routing']//div[@data-rideid='signal-routing-open-all-button']/ancestor::button[1]
+    goto_button_disabled:              //div[@id='signal-routing-pane' or @slot='Signal Routing']//div[@data-rideid='signal-routing-goto-button']/ancestor::button[@disabled][1]
+    comment_out_button_disabled:       //div[@id='signal-routing-pane' or @slot='Signal Routing']//div[@data-rideid='signal-routing-comment-out-button']/ancestor::button[@disabled][1]
+    open_all_button_disabled:          //div[@id='signal-routing-pane' or @slot='Signal Routing']//div[@data-rideid='signal-routing-open-all-button']/ancestor::button[@disabled][1]
+    
+    signal_detail:                     //span[@data-rideid='signal-routing-detail-text' and contains(normalize-space(), '{name}')]  
+    source_table_header:               //div[@id='signal-routing-source-grid']//table[@role='presentation' and not(@data-role='grid')]
+    source_table:                      //div[@id='signal-routing-source-grid']//table[(@data-role='grid')]
+    source_table_row_count:            //div[@id='signal-routing-source-grid']//table[(@data-role='grid')]//tr[@role='row']
+    source_table_body:                 //div[@id='signal-routing-source-grid']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']
+    destination_table_header:          //div[@id='signal-routing-destination-grid']//table[@role='presentation' and not(@data-role='grid')]
+    destination_table:                 //div[@id='signal-routing-destination-grid']//table[(@data-role='grid')]
+    destination_table_row_count:       //div[@id='signal-routing-destination-grid']//table[(@data-role='grid')]//tr[@role='row']
+    destination_table_body:            //div[@id='signal-routing-destination-grid']//table[contains(@class,'k-grid-table')]//tbody[@role='rowgroup']
+    destination_table_col_by_index:    //td[@data-col-index='{col}']//span[contains(normalize-space(),'{value}')]
+
+  # =====================================================================================================================================
+  #  IO / Relay devices (CONSIM-853): CP4N Relays / I/O Ports / COM slots, CEN-IO-RY-104 and C3RY cards, third-party Relay/IO devices.
+  #  Placeholders ({row_id}, {parent}, {port}, ...) are filled by "Get IO Relay Locator" in Resources/Keywords/IORelayDevices.robot.
+  #  Verified live on Construct 2.7552.39 (specs/CONSIM_853_shared.md N-x / B2-x / B3-x / B4-x) unless marked "not seen live".
+  # =====================================================================================================================================
+  io_relay:
+    # --- Hardware tree: rows (exact ids). CP4N: 'Hardware: CP4N', 'Slot-02: Ethernet Devices', 'Slot-03: COM Ports', 'Slot-04: I/O Ports', 'Slot-05: Relays' ---
+    relays_slot_row:                  "//div[@id='Slot-05: Relays']"
+    io_ports_slot_row:                "//div[@id='Slot-04: I/O Ports']"
+    com_ports_slot_row:               "//div[@id='Slot-03: COM Ports']"
+    ethernet_slot_row:                "//div[@id='Slot-02: Ethernet Devices']"
+    tree_row_by_id:                   "//div[contains(@class,'project-workspace-item') and @id='{row_id}']"
+    # Drop target / double-click / click target = inner ProjectItem div of a tree row (the can-drop / cant-drop class is set on it).
+    row_drop_target:                  "//div[contains(@class,'project-workspace-item') and @id='{row_id}']/div[@data-ridetype='Simpl.Base.ProjectItem']"
+    # Selected tree row: k-selected sits on the tree item wrapper of the row.
+    selected_tree_row:                "//div[contains(@class,'project-workspace-item') and @id='{row_id}']/ancestor::*[contains(@class,'k-selected')][1]"
+    project_root_drop_target:         "//div[@data-rideid='{project_name} SIMPL Program']"
+    # Card / expansion device row by name, e.g. {card}=CEN-IO-RY-104 -> 'IP-ID-A5: CEN-IO-RY-104', {card}=C3RY-8 -> 'Slot-01: C3RY-8'.
+    card_row_by_name:                 "//div[contains(@class,'project-workspace-item') and (starts-with(@id,'IP-ID-') or starts-with(@id,'Slot-')) and substring-after(@id,': ')='{card}']"
+    # CEN-CI3-3 cage slot ({n} = 1..3, {name} = '{Empty CEN-CI3-3 Expansion Slot}' / 'C3RY-8' / 'C3RY-16'); scoped to the cage because 'Slot-0n:' ids repeat.
+    cage_slot_row:                    "//div[contains(@class,'project-workspace-item') and contains(@id,': CEN-CI3-3')]/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='Slot-0{n}: {name}']"
+    # Ethernet devices (rows 'IP-ID-xx: <name>') under Slot-02; the placeholder row "drop ethernet device here..." and card ports are not counted.
+    ethernet_children:                "//div[@id='Slot-02: Ethernet Devices']/ancestor::li[1]//ul//div[contains(@class,'project-workspace-item') and starts-with(@id,'IP-ID-')]"
+    # Ethernet card row by name under slot {slot} (IP-ID is dynamic), e.g. {slot}='Slot-02: Ethernet Devices', {card}=CEN-IO-RY-104 -> 'IP-ID-A5: CEN-IO-RY-104'.
+    card_under_slot:                  "//div[@id='{slot}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and starts-with(@id,'IP-ID-') and substring-after(@id,': ')='{card}']"
+    # --- Ports: always scoped to the slot/card row id ({parent}) because the port ids repeat in every slot/card. {port} = 01..16 ---
+    # Empty port id = 'Port-0N: ' (trailing space) under Slot-04, Slot-05, CEN-IO-RY-104 and C3RY cards.
+    empty_port_row:                   "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='Port-{port}: ']"
+    empty_port_drop_target:           "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='Port-{port}: ']/div[@data-ridetype='Simpl.Base.ProjectItem']"
+    # Second port of a 2-relay device: 'Port-0N: BLOCKED' (icon ./icons/blocked.svg).
+    blocked_port_row:                 "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='Port-{port}: BLOCKED']"
+    blocked_port_drop_target:         "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='Port-{port}: BLOCKED']/div[@data-ridetype='Simpl.Base.ProjectItem']"
+    # Device on a port: {device} includes the manufacturer, e.g. '(Generic) Fireplace (1 Maintained Relay)' or 'Crestron GLS-ODT-C-NS (GLS Occupancy Sensor)'.
+    device_on_port:                   "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='Port-{port}: {device}']"
+    device_on_port_drop_target:       "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='Port-{port}: {device}']/div[@data-ridetype='Simpl.Base.ProjectItem']"
+    # Any third-party (Generic) device on port {port} (name not needed).
+    occupied_port_drop_target:        "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and starts-with(@id,'Port-{port}: (Generic)')]/div[@data-ridetype='Simpl.Base.ProjectItem']"
+    # All port rows of {parent} (empty, device and BLOCKED rows).
+    port_rows:                        "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and starts-with(@id,'Port-')]"
+    # Ports that are not empty (device rows and BLOCKED rows).
+    occupied_ports:                   "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and starts-with(@id,'Port-') and normalize-space(substring-after(@id,': '))!='']"
+    # Device rows only (BLOCKED rows excluded).
+    device_ports:                     "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and starts-with(@id,'Port-') and normalize-space(substring-after(@id,': '))!='' and not(contains(@id,': BLOCKED'))]"
+    # Device rows of {parent} (BLOCKED rows excluded) that show the icon {src} (e.g. ./icons/hardware_port.svg).
+    device_ports_with_icon:           "//div[@id='{parent}']/ancestor::li[1]//div[contains(@class,'project-workspace-item') and starts-with(@id,'Port-') and normalize-space(substring-after(@id,': '))!='' and not(contains(@id,': BLOCKED'))][.//img[@src='{src}']]"
+    # --- Icons: Relay/IO devices use hardware_port.svg (library and tree); Crestron cards default_device.svg; BLOCKED ports blocked.svg ---
+    hardware_row_icon:                "//div[contains(@class,'project-workspace-item') and @id='{row_id}']//img[@src='{src}']"
+    hardware_row_port_icon:           "//div[contains(@class,'project-workspace-item') and @id='{row_id}']//img[@src='./icons/hardware_port.svg']"
+    # --- Incomplete sign ('*!* ' + span title Incomplete) on a device or module row ---
+    row_incomplete:                   "//div[contains(@class,'project-workspace-item') and @id='{row_id}']//span[@title='Incomplete']"
+    # --- Drag border while hovering ({target} = drop target xpath, {state} = can-drop | cant-drop) ---
+    drop_target_with_state:           "({target})[contains(concat(' ',normalize-space(@class),' '),' {state} ')]"
+    # --- Device Library ({name} = XPath string literal incl. quotes, see "Build XPath String Literal") ---
+    library_io_relay_device:          "//span[contains(@id,'DeviceSpec: ') and normalize-space(.)={name}][preceding-sibling::img[@src='./icons/hardware_port.svg']]"
+    library_port_device_icon:         "//span[contains(@id,'DeviceSpec: ') and normalize-space(.)={name}]/preceding-sibling::img[@src='./icons/hardware_port.svg']"
+    library_device_any:               "//span[contains(@id,'DeviceSpec: ') and normalize-space(.)={name}]"
+    # Third-Party top level type folders (13 for Relay/Io: AC Power Controller ... Single-room lighting).
+    library_type_folders:             "//div[@id='Devices']//ul[@role='tree']/li[@role='treeitem']"
+    # Control Method chip in the Third-Party filter ({method} = Ir | Relay | Io).
+    library_control_method_chip:      "//div[@id='Devices']//*[contains(@class,'k-chip') and @aria-label='{method}']"
+    # --- "Enter Default Logic Signal Prefix" dialog shown when a Relay/IO device is added (also for CANCEL the device is added) ---
+    default_prefix_dialog:            "//div[@role='dialog'][.//div[@data-rideid='title' and contains(normalize-space(.),'Enter Default Logic Signal Prefix')]]"
+    default_prefix_dialog_title:      "//div[@role='dialog']//div[@data-rideid='title' and contains(normalize-space(.),'Enter Default Logic Signal Prefix')]"
+    default_prefix_dialog_input:      "//div[@role='dialog'][.//div[@data-rideid='title' and contains(normalize-space(.),'Enter Default Logic Signal Prefix')]]//input[@id='prompt-dlg-input']"
+    default_prefix_dialog_ok:         "//div[@role='dialog'][.//div[@data-rideid='title' and contains(normalize-space(.),'Enter Default Logic Signal Prefix')]]//div[@data-rideid='ok']/ancestor::button[1]"
+    default_prefix_dialog_ok_disabled: "//div[@role='dialog'][.//div[@data-rideid='title' and contains(normalize-space(.),'Enter Default Logic Signal Prefix')]]//div[@data-rideid='ok']/ancestor::button[1][@disabled or @aria-disabled='true' or contains(@class,'k-disabled')]"
+    default_prefix_dialog_cancel:     "//div[@role='dialog'][.//div[@data-rideid='title' and contains(normalize-space(.),'Enter Default Logic Signal Prefix')]]//div[@data-rideid='cancel']/ancestor::button[1]"
+    default_prefix_dialog_error:      "//div[@role='dialog'][.//div[@data-rideid='title' and contains(normalize-space(.),'Enter Default Logic Signal Prefix')]]//*[contains(@class,'label-error')]"
+    # Any open dialog window (count 0 = no dialog).
+    open_dialog:                      "//div[contains(@class,'k-window') and @role='dialog']"
+    # --- Programming node. '//div[@id='Programming']' matches 2 elements (tree row + toolwindow pane), so the row is scoped by class ---
+    programming_row:                  "//div[@id='Programming' and contains(@class,'project-workspace-item')]"
+    programming_children:             "//div[@id='Programming' and contains(@class,'project-workspace-item')]/ancestor::li[1]//ul//div[contains(@class,'project-workspace-item')]"
+    # Module row by full id, e.g. {module}='S-1 : Generic Relay Control (x1) (cm)'.
+    programming_module_row:           "//div[@id='Programming' and contains(@class,'project-workspace-item')]/ancestor::li[1]//div[contains(@class,'project-workspace-item') and @id='{module}']"
+    # Module rows by name without the 'S-n : ' number (S-n is never stable, B2-9), e.g. {module}='Generic Relay Control (x1) (cm)'.
+    programming_module_by_name:       "//div[@id='Programming' and contains(@class,'project-workspace-item')]/ancestor::li[1]//div[contains(@class,'project-workspace-item') and substring-after(@id,' : ')='{module}']"
+    programming_incomplete_modules:   "//div[@id='Programming' and contains(@class,'project-workspace-item')]/ancestor::li[1]//ul//div[contains(@class,'project-workspace-item') and .//span[@title='Incomplete']]"
+    # Children of a programming folder ({folder} = 'S-1 : Relay_Folder').
+    folder_children:                  "//div[contains(@class,'project-workspace-item') and @id='{folder}']/ancestor::li[1]//ul//div[contains(@class,'project-workspace-item')]"
+    # Cut module (dashed) state.
+    module_cut_state:                 "//div[contains(@class,'project-workspace-item') and @id='{row_id}']/div[contains(@class,'cut-state-symbol-element')]"
+    # --- Context menu items ({item} = menu item id, e.g. Copy, Cut, Paste, Make Complete, Delete, Paste Programming) ---
+    context_menu_item_enabled:        "//ul[contains(@class,'k-context-menu')]//li[not(contains(@class,'k-disabled'))]//*[@id='{item}']"
+    context_menu_item_disabled:       "//ul[contains(@class,'k-context-menu')]//li[contains(@class,'k-disabled')]//*[@id='{item}']"
+    # --- Delete dialogs ---
+    delete_device_dialog_text:        "//div[@role='dialog']//*[contains(normalize-space(.),'Delete Device: {row_id}?')]"
+    delete_children_text:             "//div[@role='dialog']//*[contains(normalize-space(.),'This will remove the following children devices')]"
+    delete_symbol_dialog_text:        "//div[@role='dialog']//*[contains(normalize-space(.),'Delete Symbol: {module}?')]"
+    dialog_yes_button:                "//div[@role='dialog']//div[@data-rideid='ok' and normalize-space(text())='YES']/ancestor::button[1]"
+    # --- Slot / card / module symbols in the detail view. Relays: inputs A1..A8, outputs A1_F..A8_F; I/O Ports: outputs i1..i8 (virtualised) ---
+    # Module symbols: title = module name without 'S-n : ', joins e.g. Relay_State, Relay_1_State.
+    symbol_title:                     "//div[contains(@class,'title-panel') and @title='{symbol}']"
+    symbol_container:                 "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]"
+    symbol_join:                      "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[@data-rideid='signal_{join}']"
+    symbol_join_selected:             "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[@data-rideid='signal_{join}' and contains(@class,'selected-cell')]"
+    symbol_selected_joins:            "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[starts-with(@data-rideid,'signal_') and contains(@class,'selected-cell')]"
+    symbol_signal_joins:              "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[starts-with(@data-rideid,'signal_')]"
+    symbol_programmed_joins:          "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[starts-with(@data-rideid,'signal_') and normalize-space(.)!='']"
+    # Relay input joins A1..An (outputs A1_F.. excluded) with a signal.
+    symbol_programmed_input_joins:    "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[starts-with(@data-rideid,'signal_A') and not(contains(@data-rideid,'_F')) and normalize-space(.)!='']"
+    # All relay input joins A1..An (outputs A1_F.. excluded), with or without a signal (Relays 8, CEN-IO-RY-104 4).
+    symbol_input_joins:               "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[starts-with(@data-rideid,'signal_A') and not(contains(@data-rideid,'_F'))]"
+    # Joins of {symbol} that show exactly the signal {signal}.
+    symbol_joins_with_signal:         "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[starts-with(@data-rideid,'signal_') and normalize-space(.)='{signal}']"
+    # Orphan / undeclared signal cell (red).
+    join_error_cell:                  "//div[contains(@class,'title-panel') and @title='{symbol}']/ancestor::div[starts-with(@id,'DefaultSymbol')][1]//div[@data-rideid='signal_{join}' and contains(@class,'route-status-error-cell')]"
+    # Focused join input after clicking a join.
+    join_input:                       "//input[starts-with(@id,'join_inputField_')]"
+    # --- Messages (toasts stay until closed and survive File > New Solution) ---
+    toast_with_text:                  "//div[@id='rootAppDiv']//div[contains(@class,'k-notification')]//span[contains(normalize-space(.),'{text}')]"
+    # Toast elements only (class token 'k-notification'; the always present 'k-notification-group' container is not matched).
+    any_toast:                        "//div[@id='rootAppDiv']//div[contains(concat(' ',normalize-space(@class),' '),' k-notification ')]"
+    # --- Build output ---
+    build_success:                    "//div[contains(@id,'console-output-id') and contains(.,'Compile was successful')]"
+    build_output_text:                "//div[contains(@id,'console-output-id') and contains(.,'{text}')]"
+    # 'SimplModules:' line with exactly {count} modules. The Build Output aligns label and value (tabs/spaces or separate
+    # elements), so all whitespace is removed before the compare; the next character must not be a digit (9 != 90).
+    build_output_module_count:        "//div[contains(@id,'console-output-id') and starts-with(substring-after(translate(normalize-space(.),' ',''),'SimplModules:'),'{count}') and translate(substring(substring-after(translate(normalize-space(.),' ',''),'SimplModules:'),string-length('{count}')+1,1),'0123456789','')=substring(substring-after(translate(normalize-space(.),' ',''),'SimplModules:'),string-length('{count}')+1,1)]"
+    # --- Tools > Options > Programming Plugin > Program Editing > Prefix/Suffix Setup ({n} = 1..5) ---
+    options_dialog:                   "//div[@role='dialog' and contains(@class,'user-options-dlg')]"
+    options_program_editing:          "//div[@data-rideid='SimplPluginProgram']"
+    options_prefix_suffix_panel:      "//div[@data-rideid='PrefixSuffixSetup']"
+    options_prefix_input:             "//div[@data-rideid='PrefixSuffixSetup_prefix_{n}']/input"
+    options_suffix_input:             "//div[@data-rideid='PrefixSuffixSetup_suffix_{n}']/input"
+    options_save_button:              "//div[contains(@class,'user-options-dlg')]//div[@data-rideid='save-button']/ancestor::button[1]"
+    options_cancel_button:            "//div[contains(@class,'user-options-dlg')]//div[@data-rideid='cancel-button']/ancestor::button[1]"
+    # --- Toolbar state (the buttons themselves: tool_bar.tool_bar_undo_button / tool_bar_redo_button / tool_bar_save_button / tool_bar_build_button) ---
+    toolbar_undo_disabled:            "//header[contains(@class,'toolbar')]//button[@title='Undo' and (@disabled or @aria-disabled='true' or contains(@class,'k-disabled'))]"
+    toolbar_redo_disabled:            "//header[contains(@class,'toolbar')]//button[@title='Redo' and (@disabled or @aria-disabled='true' or contains(@class,'k-disabled'))]"
+    # Any toolbar button by title ({title} = Copy, Cut, Paste, Paste Special, ...) and its disabled state.
+    toolbar_button:                   "//header[contains(@class,'toolbar')]//button[@title='{title}']"
+    toolbar_button_disabled:          "//header[contains(@class,'toolbar')]//button[@title='{title}' and (@disabled or @aria-disabled='true' or contains(@class,'k-disabled'))]"
+    # --- Programming folders: Alt+S adds 'S-n : New Subsystem' with a focused inline edit box (B3-6) ---
+    inline_edit_textbox:              "//input[contains(@class,'inline-edit-textbox')]"
+    # --- Text anywhere in an open dialog (e.g. 'Copy Programming' / 'Duplicate Device Programming' messages) ---
+    dialog_text:                      "//div[@role='dialog']//*[contains(normalize-space(.),'{text}')]"
+    # --- Duplicate Device Programming naming dialog (opens directly for an empty target, after YES for a populated one, B3-10) ---
+    ddp_naming_title:                 "//div[@data-rideid='duplicate-device-dlg-title' and normalize-space(.)='Duplicate Device Programming']"
+    # --- Properties pane of the selected tree row (light DOM; one 'li' per property, label text = property name, B4-12) ---
+    property_grid_labels:             "//div[@id='propCategory']//label"
+    property_grid_label:              "//div[@id='propCategory']//label[normalize-space(.)='{label}']"
+    # Value {value} of property {label} (input value/title or a text node in the same property row).
+    property_grid_value:              "//div[@id='propCategory']//label[normalize-space(.)='{label}']/ancestor::li[1]//*[@value='{value}' or @title='{value}' or normalize-space(text())='{value}']"

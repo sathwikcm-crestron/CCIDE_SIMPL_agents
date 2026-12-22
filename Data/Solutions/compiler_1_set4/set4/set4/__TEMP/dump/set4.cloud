@@ -1,0 +1,14 @@
+[LG_CLOUD_INFORMATION]
+NumDevices=3
+DeviceIndex1=2
+DeviceType1=2
+DeviceName1=CNMK
+DeviceComment1=CNMK
+DeviceIndex2=4
+DeviceType2=1
+DeviceName2=XPanel 3.0 Crestron HTML5
+DeviceComment2=XPanel 3.0 Crestron HTML5
+DeviceIndex3=5
+DeviceType3=1
+DeviceName3=TSW-1070
+DeviceComment3=TSW-1070

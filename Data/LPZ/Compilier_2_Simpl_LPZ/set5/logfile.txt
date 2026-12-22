@@ -1,0 +1,6 @@
+FAILURE(LGCMCVT140)  
+        Error creating signal table for main program - make sure all signals are specifically declared as analog, digital, or serial and that no signal is named LOCAL.
+ERROR  (LGCMCVT166)  
+        ** Signal "Slot-04_i1" must be specifically declared as Digital, Analog, or Serial (not Analog or Serial, etc.).
+ERROR  (LGCMCVT166)  
+        ** Signal "Slot-04_i2" must be specifically declared as Digital, Analog, or Serial (not Analog or Serial, etc.).

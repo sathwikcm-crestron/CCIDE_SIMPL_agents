@@ -1,0 +1,10 @@
+<Device Model="CP4N">
+   <Network Type="Cresnet" Id="01"/>
+   <Network Type="Ethernet" Id="02">
+      <Device Model="DM-MD128x128" DeviceId="03"/>
+      <Device Model="DM-MD8x8" DeviceId="04"/>
+      <Device Model="DM-TX-200-C-2G" DeviceId="06"/>
+      <Device Model="CEN-TRACK" DeviceId="07"/>
+      <Device Model="TSW-1070" DeviceId="09"/>
+   </Network>
+</Device>

@@ -1,0 +1,53 @@
+CCIDE_ShadowRoot:
+  devices:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component').querySelector('igc-tabs-component').querySelector('[title="Devices"]')
+  #devices:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component').querySelector('igc-tab-header-component').querySelector('[title="Devices"]')
+  close: document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component').querySelector('igc-content-pane-component').querySelector('igc-pane-header-component').shadowRoot.querySelector('[name="paneHeaderCloseButton"]').querySelector('igc-button-component')
+  maximize: document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('[title="Maximize"]')
+  devices_tab: document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component').querySelector('igc-split-pane-component').querySelector('igc-split-pane-component').querySelector('igc-tabs-component').querySelector('[aria-label="Devices"]')
+  #close_pane: document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-tabs-component').querySelector('igc-tab-panel-component').querySelector('igc-content-pane-component').querySelector('igc-pane-header-component').shadowRoot.querySelector('.header-actions').querySelector('[name="paneHeaderCloseButton"]').querySelector('[part="pane-header-close-button"]')
+  close_pane: document.querySelector("#rootAppDiv > div > div > div.igb-web-dock-manager > igc-component-renderer-container > igc-dockmanager").shadowRoot.querySelector("#tab-panel-9 > igc-content-pane-component > igc-pane-header-component").shadowRoot.querySelector("div.header-actions > div:nth-child(2) > slot > igc-button-component")
+  unpin: document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-tabs-component').querySelector('igc-tab-panel-component').querySelector('igc-content-pane-component').querySelector('igc-pane-header-component').shadowRoot.querySelector('.header-actions').querySelector('[name="paneHeaderUnpinButton"]')
+  devices_pin_pane: document.querySelector('igc-dockmanager').shadowRoot.querySelectorAll('igc-unpinned-pane-header-component')[1]
+  programming_pin_pane: document.querySelector('igc-dockmanager').shadowRoot.querySelectorAll('igc-unpinned-pane-header-component')[0]
+  close_unpin:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('[aria-label="Devices"]').querySelector('igc-pane-header-component').shadowRoot.querySelector('.header-actions').querySelector('[name="paneHeaderCloseButton"]').querySelector('[part="pane-header-close-button"]')
+  close_programming_unpin:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('[aria-label="Programming"]').querySelector('igc-pane-header-component').shadowRoot.querySelector('.header-actions').querySelector('[name="paneHeaderCloseButton"]').querySelector('[part="pane-header-close-button"]')
+  # Last Programming pane, i.e. the floating one once it is undocked.
+  close_programming_pane:  Array.from(document.querySelector('igc-dockmanager').shadowRoot.querySelectorAll('igc-content-pane-component[aria-label="Programming"]')).pop().querySelector('igc-pane-header-component').shadowRoot.querySelector('[name="paneHeaderCloseButton"]').querySelector('igc-button-component')
+  programming_tab_header: |
+    (() => {
+      const all = [];
+      const walk = (root) => root.querySelectorAll('*').forEach(e => { all.push(e); if (e.shadowRoot) walk(e.shadowRoot); });
+      walk(document.querySelector('igc-dockmanager').shadowRoot);
+      return all.find(e => e.tagName === 'IGC-TAB-HEADER-COMPONENT' && (e.textContent || '').trim() === 'Programming') || null;
+    })()
+  pin: document.querySelector('igc-dockmanager').shadowRoot.querySelector('[aria-label="Devices"]').querySelector('igc-pane-header-component').shadowRoot.querySelector('.header-actions').querySelector('[name="paneHeaderPinButton"]').querySelector('[part="pane-header-pin-button"]')
+  symbol_detail_view_lock:  document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('[title="Lock"]')
+  symbol_detail_view_unlock:  document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('[title="Unlock"]')
+  symbol_detail_view_pin:  document.querySelector('#editorDockManager').querySelector('igc-component-renderer-container').querySelector('#editorDockManager').shadowRoot.querySelector('.unpinned-tab-area').querySelector('igc-unpinned-pane-header-component')
+  property_pane:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('.pane-container--vertical').querySelector('[aria-label="Properties"]')
+  minimize: document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('[title="Minimize"]')
+  maximize_editor:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-document-host-component').querySelector('igc-tabs-component').querySelector('[title="Maximize"]')
+  minimize_editor:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('igc-document-host-component').querySelector('igc-tabs-component').querySelector('[title="Minimize"]')
+  close_pane_solution_explorer: document.querySelector('igc-dockmanager').shadowRoot.querySelector('[aria-label="Solution Explorer"]').querySelector('igc-pane-header-component').shadowRoot.querySelector('[part="pane-header-actions"]').querySelector('[name="paneHeaderCloseButton"]').querySelector('[part="pane-header-close-button"]')
+  close_pane_build_output:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('[aria-label="Build Output"]').querySelector('igc-pane-header-component').shadowRoot.querySelector('[part="pane-header-actions active"]').querySelector('[name="paneHeaderCloseButton"]').querySelector('[part="pane-header-close-button"]')
+  close_pane_block_manager:  document.querySelector('igc-dockmanager').shadowRoot.querySelector('[aria-label="Block Manager"]').querySelector('igc-pane-header-component').shadowRoot.querySelector('[part="pane-header-actions"]').querySelector('[name="paneHeaderCloseButton"]').querySelector('[part="pane-header-close-button"]')
+  control_orientation:  document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component').querySelector('igc-splitter-component').shadowRoot.querySelector('div').getAttribute('aria-orientation');
+  splitter_aria_orientation: document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component').querySelector('igc-splitter-component').shadowRoot.querySelector('div').getAttribute('aria-orientation')
+  signal_routing_pane: |
+    (() => {
+      const deepQuery = (root, selector) => {
+        const element = root.querySelector(selector);
+        if (element) return element;
+        for (const child of root.querySelectorAll('*')) {
+          if (child.shadowRoot) {
+            const found = deepQuery(child.shadowRoot, selector);
+            if (found) return found;
+          }
+        }
+        return null;
+      };
+      return deepQuery(document, "igc-content-pane-component[aria-label*='Signal Routing']");
+    })()
+  devices_pane_header_background_color: "(() => { const dock = document.querySelector('igc-dockmanager'); const panes = [...(dock?.shadowRoot?.querySelectorAll('igc-content-pane-component') || [])]; const devicesPane = panes.find(p => p.getAttribute('aria-label') === 'Devices'); const header = devicesPane?.querySelector('igc-pane-header-component'); return header ? window.getComputedStyle(header).backgroundColor : 'NOT_FOUND'; })()"
+  devices_pane_header_border_color: "(() => { const dock = document.querySelector('igc-dockmanager'); const panes = [...(dock?.shadowRoot?.querySelectorAll('igc-content-pane-component') || [])]; const devicesPane = panes.find(p => p.getAttribute('aria-label') === 'Devices'); const header = devicesPane?.querySelector('igc-pane-header-component'); return header ? window.getComputedStyle(header).borderColor : 'NOT_FOUND'; })()"
+  number_of_windows_open: document.querySelector('igc-dockmanager').querySelector('igc-component-renderer-container').querySelector('igc-dockmanager').shadowRoot.querySelector('igc-split-pane-component > igc-content-pane-component')

@@ -1,0 +1,24 @@
+{
+  "_fileMetadata": {
+    "_schema": "1.0.0.0",
+    "_createdByAppHost": "1.4234.2988.0",
+    "_created": "2024-09-23T17:51:56.7075203+05:30",
+    "_lastModifiedByAppHost": "1.4234.2988.0",
+    "_modified": "2024-09-23T19:21:01.5831502+05:30"
+  },
+  "_solution": {
+    "_name": "set4",
+    "_projects": [
+      {
+        "_name": "SIMPLUI",
+        "_filename": "SIMPLUI/SIMPLUI.cuip",
+        "_datetime": "2024-09-23T13:51:01.1633582Z"
+      },
+      {
+        "_name": "set4",
+        "_filename": "set4/set4.cspp",
+        "_datetime": "2024-09-23T12:21:56.4743992Z"
+      }
+    ]
+  }
+}
