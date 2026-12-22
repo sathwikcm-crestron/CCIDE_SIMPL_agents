@@ -225,6 +225,16 @@ def check_construct():
         report("Construct closed", "OK", "not running")
 
 
+def check_old_files():
+    if CHECK_ONLY:
+        return
+    try:
+        runs, scratch = app_tools.clean_up()
+    except OSError as error:
+        return report("Old files", "OK", f"some could not be deleted, next setup tries again ({error})")
+    report("Old files", "OK", f"removed {runs} old runs and {scratch} scratch files, kept the last {app_tools.KEEP_RUNS} runs")
+
+
 def live_check():
     if "MISSING" in results:
         return report("Live check", "MISSING", "skipped, fix the points above first")
@@ -242,6 +252,7 @@ def main():
     check_packages()
     check_playwright()
     check_construct()
+    check_old_files()
     if "--live" in sys.argv:
         live_check()
     missing = results.count("MISSING")

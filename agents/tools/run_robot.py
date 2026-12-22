@@ -90,7 +90,7 @@ def main():
     if "--dryrun" not in extra:
         options += ["--listener", str(Path(__file__).with_name("step_progress.py"))]
         print("Live progress: agents/PROGRESS.md")
-    env = dict(os.environ, PYTHONIOENCODING="utf-8", STEP_PROGRESS_OUT=str(out), PATH=os.pathsep.join([str(VENV_BIN), os.environ["PATH"]]))
+    env = dict(os.environ, PYTHONIOENCODING="utf-8", PATH=os.pathsep.join([str(VENV_BIN), os.environ["PATH"]]))
     command = [*keep_awake(), str(VENV_PYTHON), "-m", "robot", *options, *extra, "Tests"]
     start = time.time()
     sys.stdout.reconfigure(errors="replace")
@@ -100,6 +100,9 @@ def main():
         for line in process.stdout:
             print(line, end="", flush=True)
             log.write(line)
+    # Robot 6.0.1 writes these files when a keyword uses stdout=PIPE or NONE.
+    for name in ("PIPE", "NONE"):
+        (ROOT / name).unlink(missing_ok=True)
     print(f"rc={process.returncode}  time={time.time() - start:.0f}s  results={out}")
     sys.exit(process.returncode)
 

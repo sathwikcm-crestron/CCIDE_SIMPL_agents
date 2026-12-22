@@ -51,6 +51,8 @@ Run `python agents/tools/setup.py`. It finds the OS, checks every point and fixe
 | `--live` | Also open Construct once and prove the Playwright tools work: first time on a machine, after a new build, or when the tools fail |
 | `--close` | Close every Construct process |
 
+**Housekeeping (automatic):** every setup run (not `--check` or `--close`) keeps the **last 5** Robot runs in `agents/robot-results/` and deletes the older ones, and deletes `.playwright-mcp/` files older than 1 day. Neither goes to git. Need an older run as proof → copy it out of `agents/robot-results/` first.
+
 Setup cannot check these – ask the user: `playwright-test` is started in VS Code (Configure Tools), Construct was opened once by hand (licence accepted), screen stays unlocked during runs.
 
 ## Read first (in this order)

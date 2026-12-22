@@ -1,7 +1,7 @@
 """Robot listener used by run_robot.py: shows which '#Step N - ...' of the test is running and how long is left.
 
 Writes agents/PROGRESS.md (keep it open in VS Code) and one console line per step. The time left comes from the
-last complete run of the same test, so the first run shows only the step and the elapsed time.
+last passed run of the same test, so the first run shows only the step and the elapsed time.
 """
 import bisect
 import json
@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROGRESS = ROOT / "agents" / "PROGRESS.md"
-RESULTS = ROOT / "agents" / "robot-results"
+# Outside the run folders, so the times survive the cleanup of old runs.
+TIMES = ROOT / "agents" / "robot-results" / "step_times"
 STEP = re.compile(r"^\s*#\s*Step\s+(\d+)\s*[-:–]\s*(.+?)\s*$", re.IGNORECASE)
 
 
@@ -26,7 +27,6 @@ class step_progress:
     ROBOT_LISTENER_API_VERSION = 2
 
     def __init__(self):
-        self.out = Path(os.environ["STEP_PROGRESS_OUT"])
         self.source = None
         self.written = 0
 
@@ -43,16 +43,12 @@ class step_progress:
         self.previous = self._previous_run()
         self._write("RUNNING", force=True)
 
-    def _file(self, folder):
-        return folder / f"step_times_{Path(self.source).stem}.json"
+    def _file(self):
+        return TIMES / f"{Path(self.source).stem}.json"
 
     def _previous_run(self):
-        for folder in sorted(RESULTS.iterdir(), key=lambda f: f.name[-15:], reverse=True):
-            if folder != self.out and self._file(folder).exists():
-                times = json.loads(self._file(folder).read_text(encoding="utf-8"))
-                if list(times) == self.steps:
-                    return times
-        return None
+        times = json.loads(self._file().read_text(encoding="utf-8")) if self._file().exists() else {}
+        return times if list(times) == self.steps else None
 
     def start_keyword(self, name, attrs):
         if self.source is None:
@@ -70,7 +66,8 @@ class step_progress:
     def end_test(self, name, attrs):
         self._finish_step()
         if attrs["status"] == "PASS" and self.steps:
-            self._file(self.out).write_text(json.dumps(self.durations, indent=1, ensure_ascii=False), encoding="utf-8")
+            TIMES.mkdir(parents=True, exist_ok=True)
+            self._file().write_text(json.dumps(self.durations, indent=1, ensure_ascii=False), encoding="utf-8")
         self._write(attrs["status"], force=True, message=attrs["message"])
         self.source = None
 

@@ -3,18 +3,20 @@
 Start here. Everything learned while making the Mac (M5) Jenkins runs stable, Oct–Nov 2026.
 Written so any new chat, person, or machine can pick up the work without the original conversation.
 
+Files marked 🔒 hold internal details (servers, Jenkins, SVN, dashboard). They are **not in the repo**; ask the repo owner. The other old notes that are missing are not needed either.
+
 ## Files
 
 | File | Read it when… |
 |---|---|
-| [01_Environment_and_Locations.md](01_Environment_and_Locations.md) | You need a path, machine, URL, version, or folder |
+| 🔒 01_Environment_and_Locations.md | You need a path, machine, URL, version, or folder |
 | [02_Framework_How_It_Works.md](02_Framework_How_It_Works.md) | You touch launch code, mac_compat, LiveProgress, tags, or run tests by hand |
-| [03_Jenkins_Jobs.md](03_Jenkins_Jobs.md) | You trigger/edit jobs (M5 and old M1–M4/VM jobs), PR builds, credentials |
+| 🔒 03_Jenkins_Jobs.md | You trigger/edit jobs (M5 and old M1–M4/VM jobs), PR builds, credentials |
 | [04_Mac_Machine_Setup.md](04_Mac_Machine_Setup.md) | You prepare a Mac (chromedriver, sudoers, venv, permissions) |
 | [05_Problems_and_Fixes.md](05_Problems_and_Fixes.md) | You see an error – search for its text |
 | [06_Run_History_and_Test_Status.md](06_Run_History_and_Test_Status.md) | You compare results or need the known-failure list |
-| [07_SVN_and_Code_Changes.md](07_SVN_and_Code_Changes.md) | You update, merge or commit code |
-| [08_Dashboard.md](08_Dashboard.md) | Dashboard server, uploads |
+| 🔒 07_SVN_and_Code_Changes.md | You update, merge or commit code |
+| 🔒 08_Dashboard.md | Dashboard server, uploads |
 | [09_Working_Rules_and_Decisions.md](09_Working_Rules_and_Decisions.md) | Before doing anything – rules, decisions, open items |
 
 Exact copies (to rebuild things on another machine):

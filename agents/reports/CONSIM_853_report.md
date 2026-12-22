@@ -201,6 +201,6 @@ Paste Programming is enabled on any module (no gating) and changes only the modu
 | Resources/Utils/draghover.js | New: start a drag, read border, then drop or cancel |
 | Data/xpath.yaml | New section `io_relay` (87 keys) appended; nothing existing changed |
 
-Patch: [CONSIM_853_vs_latest.patch](CONSIM_853_vs_latest.patch)
+Patch: `CONSIM_853_vs_latest.patch` (kept locally, not in the repo)
 
 Sandbox tooling changed (not real code): agents/fixtures/construct.ts, agents/tools/run_robot.sh, agents/PROJECT_CONVENTIONS.md, specs/.

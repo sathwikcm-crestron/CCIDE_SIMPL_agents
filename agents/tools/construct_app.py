@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -11,6 +12,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WINDOWS = sys.platform == "win32"
 MAC = sys.platform == "darwin"
+RESULTS = ROOT / "agents" / "robot-results"
+SCRATCH = ROOT / ".playwright-mcp"
+KEEP_RUNS = 5
+KEEP_SCRATCH_HOURS = 24
 VENV = ROOT / ".venv"
 VENV_BIN = VENV / ("Scripts" if WINDOWS else "bin")
 VENV_PYTHON = VENV_BIN / ("python.exe" if WINDOWS else "python3")
@@ -29,6 +34,24 @@ def use_venv():
     if not VENV_PYTHON.exists():
         sys.exit("No .venv found. Run first: python agents/tools/setup.py")
     sys.exit(subprocess.call([str(VENV_PYTHON), *sys.argv]))
+
+
+def clean_up():
+    """Keep the newest KEEP_RUNS Robot runs and the last day of Playwright scratch files. Returns what was removed."""
+    runs = [d for d in RESULTS.glob("*") if d.is_dir() and re.search(r"-\d{8}-\d{6}$", d.name)]
+    old_runs = sorted(runs, key=lambda d: d.name[-15:], reverse=True)[KEEP_RUNS:]
+    for run in old_runs:
+        # The prefix lets Windows delete paths longer than 260 characters.
+        folder = f"\\\\?\\{run}" if WINDOWS else str(run)
+        # OneDrive marks folders read-only, which blocks deleting them.
+        for path, _, _ in os.walk(folder):
+            os.chmod(path, 0o700)
+        shutil.rmtree(folder)
+    limit = time.time() - KEEP_SCRATCH_HOURS * 3600
+    old_scratch = [f for f in SCRATCH.glob("*") if f.is_file() and f.stat().st_mtime < limit]
+    for file in old_scratch:
+        file.unlink()
+    return len(old_runs), len(old_scratch)
 
 
 def find_app():
